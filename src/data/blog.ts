@@ -3,6 +3,7 @@ import type { ImageAsset } from './caseStudies';
 import type { QA, ServiceSlug } from './services';
 import { publishedEnglishPosts } from './blogArticlesEn';
 import { publishedPersianPosts } from './blogArticlesFa';
+import { articles004To006 } from './blogArticles004To006';
 
 export type CategoryId =
   | 'web-design'
@@ -47,7 +48,7 @@ export interface Post {
   date: string;
   updated?: string;
   readingMinutes: number;
-  cover?: ImageAsset;
+  cover?: ImageAsset & { srcSet?: string; preserveAspectRatio?: boolean };
   relatedService?: ServiceSlug;
   seo?: {
     title?: string;
@@ -62,6 +63,9 @@ export interface Post {
   };
   body: Block[];
   faqs?: QA[];
+  faqHeading?: string;
+  readingLinks?: { label: string; href: string }[];
+  sources?: { label: string; href: string }[];
   cta?: {
     heading: string;
     text: string[];
@@ -181,7 +185,7 @@ const samplePosts: Post[] = [
   },
 ];
 
-export const posts: Post[] = [...publishedPersianPosts, ...publishedEnglishPosts, ...samplePosts];
+export const posts: Post[] = [...articles004To006, ...publishedPersianPosts, ...publishedEnglishPosts, ...samplePosts];
 
 export const postsFor = (lang: Lang) =>
   posts.filter((p) => p.lang === lang).sort((a, b) => b.date.localeCompare(a.date));

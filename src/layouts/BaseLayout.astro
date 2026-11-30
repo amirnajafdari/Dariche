@@ -33,6 +33,9 @@ interface Props {
   breadcrumbs?: { name: string; path: string }[];
   schema?: object[];
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   keywords?: string[];
@@ -119,6 +122,9 @@ const danaFaces = [
       canonical={canonical}
       alternates={alternates}
       image={image}
+      imageWidth={Astro.props.imageWidth}
+      imageHeight={Astro.props.imageHeight}
+      imageAlt={Astro.props.imageAlt}
       type={type}
       noindex={noindex}
       keywords={keywords}

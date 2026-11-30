@@ -11,6 +11,9 @@ interface Props {
   /** Equivalent page per language (paths). Only include languages where the page truly exists. */
   alternates: Partial<Record<Lang, string>>;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   /** Alternative search phrases (incl. Finglish). Metadata only — see src/data/seo.ts */
@@ -41,8 +44,9 @@ const otherLocales = alt.filter(([l]) => l !== lang).map(([l]) => langMeta[l].og
 <meta property="og:description" content={description} />
 <meta property="og:url" content={abs(canonical)} />
 <meta property="og:image" content={abs(image)} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content={String(Astro.props.imageWidth ?? 1200)} />
+<meta property="og:image:height" content={String(Astro.props.imageHeight ?? 630)} />
+{Astro.props.imageAlt && <meta property="og:image:alt" content={Astro.props.imageAlt} />}
 <meta property="og:locale" content={langMeta[lang].ogLocale} />
 {otherLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
@@ -52,5 +56,6 @@ const otherLocales = alt.filter(([l]) => l !== lang).map(([l]) => langMeta[l].og
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={abs(image)} />
+{Astro.props.imageAlt && <meta name="twitter:image:alt" content={Astro.props.imageAlt} />}
 
 {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}

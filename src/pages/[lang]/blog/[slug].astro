@@ -74,6 +74,9 @@ const uniqueKeywords = [...new Set(metaKeywords)];
   modifiedTime={post.updated ?? post.date}
   author={authorSchemaName}
   image={post.cover?.src}
+  imageWidth={post.cover?.width}
+  imageHeight={post.cover?.height}
+  imageAlt={post.cover?.alt[lang]}
 >
   <article class="post">
     <header class="container post__head">
@@ -98,6 +101,8 @@ const uniqueKeywords = [...new Set(metaKeywords)];
         <figure class="post__cover">
           <img
             src={post.cover.src}
+            srcset={post.cover.srcSet}
+            sizes={post.cover.srcSet ? '(min-width: 864px) 800px, calc(100vw - 48px)' : undefined}
             alt={post.cover.alt[lang]}
             width={post.cover.width}
             height={post.cover.height}
@@ -123,7 +128,7 @@ const uniqueKeywords = [...new Set(metaKeywords)];
       {post.faqs && post.faqs.length > 0 && (
         <section class="post__faqs" aria-labelledby="post-faq-title">
           <h2 class="h3 post__faqs-title" id="post-faq-title">
-            {lang === 'fa' ? 'سؤال‌های متداول' : 'Frequently Asked Questions'}
+            {post.faqHeading ?? (lang === 'fa' ? 'سؤال‌های متداول' : 'Frequently Asked Questions')}
           </h2>
           <FAQAccordion items={post.faqs} name={`faq-${post.slug}`} lang={lang} />
         </section>
@@ -132,11 +137,29 @@ const uniqueKeywords = [...new Set(metaKeywords)];
       {post.cta && (
         <aside class="post__cta">
           <h2 class="h3">{post.cta.heading}</h2>
-          {post.cta.text.map((line) => <p class="body">{line}</p>)}
+          {post.cta.text.map((line) => <p class="body" set:html={inlineLinks(line)} />)}
           <PrimaryButton href={post.cta.href ?? href(lang, 'contact')} icon="arrow">
             {post.cta.button}
           </PrimaryButton>
         </aside>
+      )}
+
+      {post.readingLinks && (
+        <nav class="post__resources" aria-labelledby="post-reading-title">
+          <h2 class="h3" id="post-reading-title">{lang === 'fa' ? 'مطالعه بیشتر' : 'Further reading'}</h2>
+          <ul role="list">
+            {post.readingLinks.map((link) => <li><a class="link" href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </nav>
+      )}
+
+      {post.sources && (
+        <section class="post__resources" aria-labelledby="post-sources-title">
+          <h2 class="h3" id="post-sources-title">{lang === 'fa' ? 'منابع' : 'Sources'}</h2>
+          <ul role="list">
+            {post.sources.map((link) => <li><a class="link" href={link.href} dir="ltr">{link.label}</a></li>)}
+          </ul>
+        </section>
       )}
 
       {post.tags && post.tags.length > 0 && (
@@ -330,6 +353,17 @@ const uniqueKeywords = [...new Set(metaKeywords)];
     align-items: center;
     gap: 0.6rem;
     font-size: var(--fs-small);
+  }
+  .post__resources {
+    max-width: 44rem;
+    margin: var(--stack-lg) auto 0;
+    display: grid;
+    gap: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .post__resources ul {
+    display: grid;
+    gap: 0.75rem;
   }
   .post__tags-label {
     color: var(--ink-3);

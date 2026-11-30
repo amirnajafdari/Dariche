@@ -19,10 +19,12 @@ const authorName = post.author?.[lang] ?? (lang === 'fa' ? 'علیرضا' : 'Ali
 <article class:list={['post-card', { 'post-card--featured': featured }]} data-category={post.category} data-reveal>
   {(post.cover || featured) && (
     <div class="post-card__cover window">
-      <div class="window__pane">
+      <div class="window__pane" style={post.cover?.preserveAspectRatio ? `aspect-ratio: ${post.cover.width} / ${post.cover.height}` : undefined}>
         {post.cover ? (
           <img
             src={post.cover.src}
+            srcset={post.cover.srcSet}
+            sizes={post.cover.srcSet ? (featured ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1200px) 33vw, (min-width: 800px) 50vw, 100vw') : undefined}
             alt={post.cover.alt[lang]}
             width={post.cover.width}
             height={post.cover.height}
