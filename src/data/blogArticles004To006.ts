@@ -234,6 +234,10 @@ export const articles004To006: Post[] = [
       {
         "label": "Local SEO and Google Maps",
         "href": "/en/blog/google-maps-local-seo-uk/"
+      },
+      {
+        "label": "Website Design for Iranian Businesses in the UK",
+        "href": "/en/web-design-iranian-businesses-uk/"
       }
     ],
     "sources": [
@@ -468,6 +472,10 @@ export const articles004To006: Post[] = [
       {
         "label": "Why your website is not showing on Google",
         "href": "/en/blog/why-website-not-showing-on-google/"
+      },
+      {
+        "label": "E-commerce Website Design in the UK",
+        "href": "/en/ecommerce-website-design-uk/"
       }
     ],
     "sources": [
@@ -693,6 +701,10 @@ export const articles004To006: Post[] = [
       {
         "label": "Local SEO and Google Maps in the UK",
         "href": "/en/blog/google-maps-local-seo-uk/"
+      },
+      {
+        "label": "Google Maps & Local SEO for UK Businesses",
+        "href": "/en/google-maps-seo-uk/"
       },
       {
         "label": "Website design costs",
@@ -921,6 +933,10 @@ export const articles004To006: Post[] = [
       {
         "label": "سئو محلی و Google Maps",
         "href": "/fa/blog/google-maps-local-seo-uk/"
+      },
+      {
+        "label": "طراحی سایت برای کسب‌وکارهای ایرانی در انگلیس",
+        "href": "/fa/web-design-iranian-businesses-uk/"
       }
     ],
     "sources": [
@@ -1124,6 +1140,10 @@ export const articles004To006: Post[] = [
       {
         "label": "چرا سایت در گوگل دیده نمی‌شود",
         "href": "/fa/blog/why-website-not-showing-on-google/"
+      },
+      {
+        "label": "طراحی فروشگاه اینترنتی در انگلیس",
+        "href": "/fa/ecommerce-website-design-uk/"
       }
     ],
     "sources": [
@@ -1337,6 +1357,10 @@ export const articles004To006: Post[] = [
       {
         "label": "سئو محلی و Google Maps در بریتانیا",
         "href": "/fa/blog/google-maps-local-seo-uk/"
+      },
+      {
+        "label": "سئو محلی و گوگل مپ برای کسب‌وکارها در انگلیس",
+        "href": "/fa/google-maps-seo-uk/"
       },
       {
         "label": "هزینه طراحی سایت",

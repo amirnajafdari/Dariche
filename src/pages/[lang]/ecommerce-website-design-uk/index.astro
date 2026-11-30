@@ -1,0 +1,10 @@
+---
+import { getStaticLangPaths, type Lang } from '@/i18n';
+import { getLandingPage } from '@/data/landingPages';
+import LandingPage from '@/components/landing/LandingPage.astro';
+
+export const getStaticPaths = getStaticLangPaths;
+const lang = Astro.params.lang as Lang;
+const page = getLandingPage('ecommerce-website-design-uk');
+---
+<LandingPage lang={lang} page={page} />

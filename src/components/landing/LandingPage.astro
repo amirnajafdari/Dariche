@@ -1,0 +1,706 @@
+---
+import { href, num, type Lang } from '@/i18n';
+import { useTranslations } from '@/i18n/ui';
+import { WHATSAPP_URL, phoneUrl, site } from '@/data/site';
+import { getService } from '@/data/services';
+import { getCaseStudy, type CaseStudy } from '@/data/caseStudies';
+import {
+  formatGbp,
+  getMonthlyPackage,
+  getOneOffService,
+  type MonthlyPackage,
+  type OneOffService,
+} from '@/data/pricing';
+import type { LandingPageData } from '@/data/landingPages';
+import { faqSchema, landingServiceSchema } from '@/lib/schema';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import SecondaryButton from '@/components/SecondaryButton.astro';
+import PrimaryButton from '@/components/PrimaryButton.astro';
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import PersianText from '@/components/home/PersianText.astro';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  page: LandingPageData;
+}
+
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const isFa = lang === 'fa';
+const c = page.content[lang];
+const parentSvc = getService(page.parentService);
+
+const crumbs = [
+  ...(parentSvc ? [{ name: parentSvc.name[lang], path: href(lang, parentSvc.slug) }] : []),
+  { name: c.breadcrumbLabel, path: href(lang, page.slug) },
+];
+
+const keywords = [c.seo.primaryKeyword, ...c.seo.relatedPhrases];
+
+const oneOffItems: OneOffService[] = (page.pricingHighlights.oneOff ?? []).map((id) => getOneOffService(id));
+const monthlyItems: MonthlyPackage[] = (page.pricingHighlights.monthly ?? []).map((id) => getMonthlyPackage(id));
+const hasPricingCards = oneOffItems.length > 0 || monthlyItems.length > 0;
+const totalPriceCards = oneOffItems.length + monthlyItems.length;
+
+const resolveCaseStudies = (slugs: string[]): CaseStudy[] =>
+  slugs.map((slug) => getCaseStudy(slug)).filter((cs): cs is CaseStudy => Boolean(cs));
+
+const relatedHeading = isFa ? 'صفحه‌ها و راهنماهای مرتبط' : 'Related services & guides';
+const contactLinkLabel = isFa ? 'یا فرم تماس رو پر کن' : 'Or use our contact form';
+const fullPricingLabel = isFa ? 'مشاهده جزئیات کامل تعرفه‌ها و مقایسه پکیج‌ها' : 'See full pricing details & package comparison';
+---
+<BaseLayout
+  lang={lang}
+  path={page.slug}
+  title={c.seo.title}
+  description={c.seo.description}
+  keywords={keywords}
+  breadcrumbs={crumbs}
+  schema={[landingServiceSchema(page, lang), faqSchema(c.faqs)]}
+  image={page.heroImage.src}
+  imageWidth={page.heroImage.width}
+  imageHeight={page.heroImage.height}
+  imageAlt={page.heroImage.alt[lang]}
+>
+  <!-- Hero -->
+  <section class="lp-hero" aria-labelledby="lp-hero-title">
+    <div class="container">
+      <Breadcrumbs lang={lang} items={crumbs} />
+
+      <div class="lp-hero__grid">
+        <div class="lp-hero__content">
+          <p class="eyebrow" data-reveal="fade">{c.eyebrow}</p>
+          <h1 class="display lp-hero__title" id="lp-hero-title">
+            {isFa ? <PersianText text={c.hero.h1} /> : c.hero.h1}
+          </h1>
+          <p class="lead lp-hero__lead" data-reveal>
+            {isFa ? <PersianText text={c.hero.lead} /> : c.hero.lead}
+          </p>
+          <div class="btn-row lp-hero__actions" data-reveal data-hide-wa>
+            <WhatsAppButton
+              lang={lang}
+              variant="primary"
+              urlOverride={WHATSAPP_URL}
+              label={c.hero.primaryCta}
+            />
+            <SecondaryButton href={href(lang, page.secondaryCtaPath)} icon="arrow">
+              {c.hero.secondaryCta}
+            </SecondaryButton>
+          </div>
+        </div>
+
+        <div class="lp-hero__visual window" data-reveal>
+          <div class="window__pane lp-hero__pane">
+            <img
+              src={page.heroImage.src}
+              width={page.heroImage.width}
+              height={page.heroImage.height}
+              alt={page.heroImage.alt[lang]}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured content sections -->
+  {c.sections.map((section, idx) => {
+    const tinted = idx % 2 === 0;
+    const sectionId = `section-${idx + 1}`;
+
+    if (section.kind === 'prose') {
+      return (
+        <section class:list={['section--sm lp-band', { 'lp-band--tinted': tinted }]} aria-labelledby={sectionId}>
+          <div class="container lp-split">
+            <h2 class="h2 lp-section-title" id={sectionId} data-reveal>
+              {isFa ? <PersianText text={section.heading} /> : section.heading}
+            </h2>
+            <div class="lp-prose" data-reveal>
+              {section.paragraphs.map((p) => (
+                <p>{isFa ? <PersianText text={p} /> : p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (section.kind === 'bullets') {
+      return (
+        <section class:list={['section--sm lp-band', { 'lp-band--tinted': tinted }]} aria-labelledby={sectionId}>
+          <div class="container">
+            <header class="lp-head">
+              <h2 class="h2 lp-section-title" id={sectionId} data-reveal>
+                {isFa ? <PersianText text={section.heading} /> : section.heading}
+              </h2>
+              {section.intro && (
+                <div class="lp-prose" data-reveal>
+                  {section.intro.map((p) => <p>{isFa ? <PersianText text={p} /> : p}</p>)}
+                </div>
+              )}
+            </header>
+            <ul class="lp-grid lp-grid--2" role="list">
+              {section.items.map((item, i) => (
+                <li class="d-card d-info-card lp-feature-card" data-reveal style={`--delay:${(i % 2) * 0.05}s`}>
+                  <div class="lp-feature-card__top">
+                    <span class="d-service-card__num">{num(lang, String(i + 1).padStart(2, '0'))}</span>
+                  </div>
+                  {item.title && (
+                    <h3 class="d-card__title">
+                      {isFa ? <PersianText text={item.title} /> : item.title}
+                    </h3>
+                  )}
+                  <p class="lp-card-text">{isFa ? <PersianText text={item.text} /> : item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
+
+    if (section.kind === 'cards') {
+      const colsClass = section.items.length === 4 ? 'lp-grid--2' : 'lp-grid--3';
+      return (
+        <section class:list={['section--sm lp-band', { 'lp-band--tinted': tinted }]} aria-labelledby={sectionId}>
+          <div class="container">
+            <header class="lp-head">
+              <h2 class="h2 lp-section-title" id={sectionId} data-reveal>
+                {isFa ? <PersianText text={section.heading} /> : section.heading}
+              </h2>
+              {section.intro && (
+                <div class="lp-prose" data-reveal>
+                  {section.intro.map((p) => <p>{isFa ? <PersianText text={p} /> : p}</p>)}
+                </div>
+              )}
+            </header>
+            <div class:list={['lp-grid', colsClass]}>
+              {section.items.map((item, i) => (
+                <article class="d-card d-info-card lp-pillar-card" data-reveal style={`--delay:${(i % 3) * 0.05}s`}>
+                  <h3 class="d-card__title">
+                    {isFa ? <PersianText text={item.heading} /> : item.heading}
+                  </h3>
+                  <div class="lp-pillar-card__body">
+                    {item.paragraphs.map((p) => (
+                      <p class="lp-card-text">{isFa ? <PersianText text={p} /> : p}</p>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (section.kind === 'portfolio') {
+      const studies = resolveCaseStudies(section.caseStudySlugs);
+      return (
+        <section class:list={['section--sm lp-band', { 'lp-band--tinted': tinted }]} aria-labelledby={sectionId}>
+          <div class="container">
+            <div class="lp-split lp-head--spacious">
+              <h2 class="h2 lp-section-title" id={sectionId} data-reveal>
+                {isFa ? <PersianText text={section.heading} /> : section.heading}
+              </h2>
+              <div class="lp-prose" data-reveal>
+                {section.paragraphs.map((p) => (
+                  <p>{isFa ? <PersianText text={p} /> : p}</p>
+                ))}
+                <p class="lp-inline-action">
+                  <a href={href(lang, 'work')} class="link-arrow">
+                    {t.viewAllWork}
+                    <Icon name="arrow" />
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            {studies.length > 0 && (
+              <div class:list={['lp-work-grid', { 'lp-work-grid--single': studies.length === 1 }]}>
+                {studies.map((cs) => (
+                  <CaseStudyCard cs={cs} lang={lang} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (section.kind === 'pricing') {
+      return (
+        <section class:list={['section--sm lp-band', { 'lp-band--tinted': tinted }]} id="pricing" aria-labelledby={sectionId}>
+          <div class="container">
+            <div class="lp-split lp-head--spacious">
+              <h2 class="h2 lp-section-title" id={sectionId} data-reveal>
+                {isFa ? <PersianText text={section.heading} /> : section.heading}
+              </h2>
+              <div class="lp-prose" data-reveal>
+                {section.paragraphs.map((p) => (
+                  <p>{isFa ? <PersianText text={p} /> : p}</p>
+                ))}
+                <p class="lp-inline-action">
+                  <a href={href(lang, 'pricing')} class="link-arrow">
+                    {fullPricingLabel}
+                    <Icon name="arrow" />
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            {hasPricingCards && (
+              <div class:list={['lp-price-grid', totalPriceCards === 2 ? 'lp-price-grid--2' : 'lp-price-grid--3']}>
+                {oneOffItems.map((s) => (
+                  <article class="d-card d-price-card d-price-card--compact" aria-labelledby={`lp-price-${s.id}`}>
+                    <header class="d-price-card__head">
+                      <h3 class="d-card__title" id={`lp-price-${s.id}`}>{s.title[lang]}</h3>
+                    </header>
+                    <p class="d-price-card__price-tray">
+                      {s.from && <span class="d-price-card__prefix">{t.from} </span>}
+                      <bdi dir="ltr" class="d-price-card__amount">{formatGbp(s.price)}</bdi>
+                      <span class="d-price-card__period">— {s.billingNote[lang]}</span>
+                    </p>
+                    <div class="d-price-card__features">
+                      <ul class="d-price-card__list" role="list">
+                        {s.highlights[lang].map((item) => (
+                          <li>{isFa ? <PersianText text={item} /> : item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="d-price-card__cta">
+                      <SecondaryButton href={`${href(lang, 'pricing')}#${s.id}`} icon="arrow">
+                        {s.cta[lang]}
+                      </SecondaryButton>
+                    </div>
+                  </article>
+                ))}
+
+                {monthlyItems.map((p) => (
+                  <article
+                    class:list={['d-card d-price-card d-price-card--compact', { 'd-card--featured': p.featured }]}
+                    aria-labelledby={`lp-price-${p.id}`}
+                  >
+                    <header class="d-price-card__head">
+                      <div class="d-price-card__top-row">
+                        <div class="d-price-card__name-wrap">
+                          <h3 class="d-card__title" id={`lp-price-${p.id}`}>{p.title[lang]}</h3>
+                          <bdi
+                            dir={isFa ? 'ltr' : 'rtl'}
+                            lang={isFa ? 'en-GB' : 'fa'}
+                            class="d-badge d-badge--alt"
+                          >
+                            {p.secondaryName[lang]}
+                          </bdi>
+                        </div>
+                        {p.featured && p.featuredLabel && (
+                          <span class="d-badge d-badge--featured">{p.featuredLabel[lang]}</span>
+                        )}
+                      </div>
+                    </header>
+                    <p class="d-price-card__price-tray">
+                      <bdi dir="ltr" class="d-price-card__amount">{formatGbp(p.price)}</bdi>
+                      <span class="d-price-card__period">{t.perMonth}</span>
+                    </p>
+                    <div class="d-price-card__features">
+                      <ul class="d-price-card__list" role="list">
+                        {p.highlights[lang].map((item) => (
+                          <li>{isFa ? <PersianText text={item} /> : item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="d-price-card__cta">
+                      {p.featured ? (
+                        <PrimaryButton href={`${href(lang, 'pricing')}#${p.id}`} icon="arrow">
+                          {p.cta[lang]}
+                        </PrimaryButton>
+                      ) : (
+                        <SecondaryButton href={`${href(lang, 'pricing')}#${p.id}`} icon="arrow">
+                          {p.cta[lang]}
+                        </SecondaryButton>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    /* process */
+    return (
+      <section class:list={['section--sm lp-band', { 'lp-band--tinted': tinted }]} aria-labelledby={sectionId}>
+        <div class="container">
+          <header class="lp-head">
+            <h2 class="h2 lp-section-title" id={sectionId} data-reveal>
+              {isFa ? <PersianText text={section.heading} /> : section.heading}
+            </h2>
+          </header>
+          <ol class:list={['lp-steps', section.steps.length === 5 ? 'lp-steps--5' : 'lp-steps--4']} role="list">
+            {section.steps.map((step, i) => (
+              <li class="d-card d-info-card lp-step" data-reveal style={`--delay:${i * 0.05}s`}>
+                <span class="d-service-card__num">{num(lang, String(i + 1).padStart(2, '0'))}</span>
+                {step.title && (
+                  <h3 class="d-card__title">
+                    {isFa ? <PersianText text={step.title} /> : step.title}
+                  </h3>
+                )}
+                <p class="lp-card-text">{isFa ? <PersianText text={step.text} /> : step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- FAQ Accordion -->
+  <FaqSection lang={lang} items={c.faqs} title={c.faqHeading} compact />
+
+  <!-- Contextual Internal Links -->
+  {c.relatedLinks.length > 0 && (
+    <section class="section--sm lp-band lp-band--tinted" aria-labelledby="lp-related-title">
+      <div class="container">
+        <h2 class="eyebrow lp-related-eyebrow" id="lp-related-title" data-reveal="fade">{relatedHeading}</h2>
+        <ul class="lp-grid lp-grid--2 lp-related-grid" role="list">
+          {c.relatedLinks.map((item, i) => (
+            <li class="d-card" data-reveal style={`--delay:${(i % 2) * 0.05}s`}>
+              <a href={href(lang, item.path)} class="d-info-card__link lp-related-link">
+                <div class="lp-related-link__top">
+                  <h3 class="d-card__title lp-related-link__title">
+                    {isFa ? <PersianText text={item.label} /> : item.label}
+                  </h3>
+                  <span class="d-service-card__disc" aria-hidden="true"><Icon name="arrow" /></span>
+                </div>
+                <p class="lp-card-text">{isFa ? <PersianText text={item.description} /> : item.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Final Contact CTA -->
+  <section class="section--sm lp-final" aria-labelledby="lp-final-title" data-hide-wa>
+    <div class="container">
+      <div class="d-card d-card--featured lp-final__card" data-reveal>
+        <div class="lp-final__copy">
+          <h2 class="h2 lp-final__title" id="lp-final-title">
+            {isFa ? <PersianText text={c.finalCta.heading} /> : c.finalCta.heading}
+          </h2>
+          <p class="lead lp-final__text">
+            {isFa ? <PersianText text={c.finalCta.text} /> : c.finalCta.text}
+          </p>
+        </div>
+        <div class="lp-final__actions">
+          <div class="btn-row">
+            <WhatsAppButton
+              lang={lang}
+              variant="primary"
+              urlOverride={WHATSAPP_URL}
+              label={c.finalCta.button}
+            />
+            <SecondaryButton href={href(lang, 'contact')} icon="arrow">
+              {contactLinkLabel}
+            </SecondaryButton>
+          </div>
+          <a href={phoneUrl()} class="link lp-final__phone">
+            <Icon name="phone" />
+            <span>{t.orCall}</span>
+            <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .lp-hero {
+    padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem) var(--section-sm);
+    background: var(--paper);
+  }
+  .lp-hero__grid {
+    display: grid;
+    gap: var(--stack-lg);
+    margin-top: clamp(2rem, 1.2rem + 3vw, 4rem);
+    align-items: center;
+  }
+  .lp-hero__content {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+  }
+  .lp-hero__title {
+    font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.55rem);
+    line-height: 1.15;
+    max-width: 22ch;
+  }
+  :global([lang='fa']) .lp-hero__title {
+    font-size: clamp(1.9rem, 1.25rem + 2.1vw, 3.1rem);
+    line-height: 1.45;
+  }
+  .lp-hero__lead {
+    max-width: 40rem;
+  }
+  .lp-hero__actions {
+    margin-top: 0.35rem;
+  }
+  .lp-hero__actions :global(.btn) {
+    white-space: normal;
+    text-align: center;
+    padding-block: 0.75rem;
+  }
+  .lp-hero__pane {
+    border-radius: var(--card-radius);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    aspect-ratio: 3 / 2;
+  }
+  .lp-hero__pane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 960px) {
+    .lp-hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .lp-hero__content {
+      grid-column: 1 / span 7;
+    }
+    .lp-hero__visual {
+      grid-column: 8 / -1;
+    }
+  }
+
+  /* Alternating editorial bands */
+  .lp-band {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .lp-band--tinted {
+    background: var(--paper-2);
+  }
+  .lp-section-title {
+    font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.55rem);
+    line-height: 1.25;
+  }
+  :global([lang='fa']) .lp-section-title {
+    font-size: clamp(1.55rem, 1.15rem + 1.3vw, 2.3rem);
+    line-height: 1.5;
+  }
+  .lp-head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: var(--stack-lg);
+    max-width: 46rem;
+  }
+  .lp-head--spacious {
+    margin-bottom: var(--stack-lg);
+  }
+
+  /* Editorial split layout for prose sections */
+  .lp-split {
+    display: grid;
+    gap: 1.5rem var(--col-gap);
+    align-items: start;
+  }
+  .lp-prose {
+    display: grid;
+    gap: 1.15rem;
+    color: var(--ink-2);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    max-width: 44rem;
+  }
+  .lp-inline-action {
+    margin-top: 0.35rem;
+  }
+  @media (min-width: 960px) {
+    .lp-split {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .lp-split > .lp-section-title {
+      grid-column: 1 / span 5;
+    }
+    .lp-split > .lp-prose {
+      grid-column: 6 / -1;
+    }
+  }
+
+  /* Card grids */
+  .lp-grid {
+    display: grid;
+    gap: clamp(1.1rem, 0.85rem + 0.9vw, 1.6rem);
+    align-items: stretch;
+  }
+  @media (min-width: 720px) {
+    .lp-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 960px) {
+    .lp-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .lp-feature-card,
+  .lp-pillar-card {
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .lp-feature-card__top {
+    margin-bottom: 0.15rem;
+  }
+  .lp-pillar-card__body {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .lp-card-text {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+
+  /* Portfolio showcase */
+  .lp-work-grid {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  }
+  @media (min-width: 760px) {
+    .lp-work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lp-work-grid--single {
+      grid-template-columns: minmax(0, 42rem);
+    }
+  }
+
+  /* Pricing highlight grid */
+  .lp-price-grid {
+    display: grid;
+    gap: clamp(1.15rem, 0.9rem + 1vw, 1.65rem);
+    align-items: stretch;
+  }
+  @media (min-width: 820px) {
+    .lp-price-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 58rem;
+    }
+  }
+  @media (min-width: 960px) {
+    .lp-price-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Process steps */
+  .lp-steps {
+    display: grid;
+    gap: clamp(1rem, 0.85rem + 0.8vw, 1.4rem);
+    align-items: stretch;
+  }
+  .lp-step {
+    align-content: start;
+    gap: 0.75rem;
+  }
+  @media (min-width: 680px) {
+    .lp-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1080px) {
+    .lp-steps--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lp-steps--5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* Related links */
+  .lp-related-eyebrow {
+    margin-bottom: var(--stack-md);
+  }
+  .lp-related-link {
+    gap: 0.65rem;
+  }
+  .lp-related-link__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .lp-related-link__title {
+    font-size: 1.08rem;
+    transition: color 0.25s ease;
+  }
+  .lp-related-link:hover .lp-related-link__title {
+    color: var(--green-deep);
+  }
+  .lp-related-link:hover .d-service-card__disc {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  /* Final CTA card */
+  .lp-final {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .lp-final__card {
+    display: grid;
+    gap: 1.75rem;
+    padding: clamp(1.75rem, 1.25rem + 1.8vw, 3.25rem);
+  }
+  .lp-final__copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .lp-final__title {
+    font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.7rem);
+  }
+  :global([lang='fa']) .lp-final__title {
+    line-height: 1.5;
+  }
+  .lp-final__text {
+    color: var(--ink-2);
+  }
+  .lp-final__actions {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+  .lp-final__actions :global(.btn) {
+    white-space: normal;
+    text-align: center;
+    padding-block: 0.75rem;
+  }
+  .lp-final__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: var(--fs-small);
+  }
+</style>

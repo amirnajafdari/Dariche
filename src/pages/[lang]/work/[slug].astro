@@ -2,6 +2,7 @@
 import { href, languages, type Lang } from '@/i18n';
 import { useTranslations } from '@/i18n/ui';
 import { caseStudies, type CaseStudy } from '@/data/caseStudies';
+import { landingPagesForCaseStudy } from '@/data/landingPages';
 import { getService } from '@/data/services';
 import { getTestimonial } from '@/data/testimonials';
 import { site, visible } from '@/data/site';
@@ -27,6 +28,7 @@ const L = workPage.labels;
 const testimonial = getTestimonial(cs.testimonialId);
 const showTestimonial = testimonial && (site.showSampleContent || !testimonial.sample);
 const results = cs.results[lang];
+const sectorLandings = landingPagesForCaseStudy(cs.slug);
 const crumbs = [
   { name: lang === 'fa' ? 'نمونه‌کارها' : 'Work', path: href(lang, 'work') },
   { name: cs.client[lang], path: href(lang, `work/${cs.slug}`) },
@@ -69,6 +71,16 @@ const title = `${cs.client[lang]} — ${cs.industry[lang]} | ${site.name[lang]}`
             </div>
             {cs.url && (
               <div><dt>{t.visitSite}</dt><dd><a href={cs.url} class="link" target="_blank" rel="noopener"><span class="ltr">{new URL(cs.url).hostname}</span></a></dd></div>
+            )}
+            {sectorLandings.length > 0 && (
+              <div>
+                <dt>{lang === 'fa' ? 'صفحه مرتبط' : 'Related guide'}</dt>
+                <dd>
+                  {sectorLandings.map((lp, i) => (
+                    <>{i > 0 && ' / '}<a href={href(lang, lp.slug)} class="link">{lp.content[lang].breadcrumbLabel}</a></>
+                  ))}
+                </dd>
+              </div>
             )}
           </dl>
         </div>

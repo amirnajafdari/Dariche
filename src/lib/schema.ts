@@ -1,10 +1,13 @@
 import { href, langMeta, type Lang } from '@/i18n';
 import { site } from '@/data/site';
 import type { QA, Service } from '@/data/services';
+import type { LandingPageData } from '@/data/landingPages';
 import { categoryName, type Post } from '@/data/blog';
 import {
   oneOffServices,
   monthlyPackages,
+  getOneOffService,
+  getMonthlyPackage,
   getServicePricing,
   type ServicePricingItem,
 } from '@/data/pricing';
@@ -95,6 +98,58 @@ export const serviceSchema = (s: Service, lang: Lang) => {
     areaServed: { '@type': 'Country', name: 'United Kingdom' },
     inLanguage: langMeta[lang].hreflang,
     ...(offers ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
+  };
+};
+
+export const landingServiceSchema = (page: LandingPageData, lang: Lang) => {
+  const c = page.content[lang];
+  const offers: object[] = [];
+
+  for (const id of page.pricingHighlights.oneOff ?? []) {
+    const item = getOneOffService(id);
+    offers.push({
+      '@type': 'Offer',
+      name: item.title[lang],
+      description: item.summary[lang],
+      url: abs(`${href(lang, 'pricing')}#${item.id}`),
+      priceCurrency: 'GBP',
+      price: item.price,
+    });
+  }
+
+  for (const id of page.pricingHighlights.monthly ?? []) {
+    const pkg = getMonthlyPackage(id);
+    offers.push({
+      '@type': 'Offer',
+      name: pkg.fullName[lang],
+      description: pkg.tagline[lang],
+      url: abs(`${href(lang, 'pricing')}#${pkg.id}`),
+      priceCurrency: 'GBP',
+      price: pkg.price,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: pkg.price,
+        priceCurrency: 'GBP',
+        unitCode: 'MON',
+        referenceQuantity: {
+          '@type': 'QuantitativeValue',
+          value: 1,
+          unitCode: 'MON',
+        },
+      },
+    });
+  }
+
+  return {
+    '@type': 'Service',
+    name: c.hero.h1,
+    serviceType: page.serviceTypeEn,
+    description: c.seo.description,
+    url: abs(href(lang, page.slug)),
+    provider: { '@id': orgId },
+    areaServed: { '@type': 'Country', name: 'United Kingdom' },
+    inLanguage: langMeta[lang].hreflang,
+    ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
   };
 };
 

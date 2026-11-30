@@ -4,6 +4,7 @@ import { useTranslations } from '@/i18n/ui';
 import type { Service } from '@/data/services';
 import type { LocationPage } from '@/data/locations';
 import { getCaseStudy } from '@/data/caseStudies';
+import { landingPagesForService } from '@/data/landingPages';
 import { formatGbp, getServicePricing } from '@/data/pricing';
 import { process, serviceLabels } from '@/data/pages';
 import { finglishPhrases } from '@/data/seo';
@@ -35,6 +36,7 @@ const { lang, service: s, location } = Astro.props;
 const t = useTranslations(lang);
 const related = getCaseStudy(s.relatedCaseStudy);
 const showRelated = related && (site.showSampleContent || !related.sample);
+const relatedLandings = landingPagesForService(s.slug);
 const pricing = getServicePricing(s.slug);
 const path = location ? `${s.slug}/${location.city}` : s.slug;
 const crumbs = [
@@ -165,6 +167,29 @@ const keywords = [...(finglishPhrases[s.slug] ?? []), ...(location?.searchPhrase
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  )}
+
+  {relatedLandings.length > 0 && (
+    <section class="section--sm svc-guides" aria-labelledby="svc-guides-title">
+      <div class="container">
+        <h2 class="eyebrow svc-guides__eyebrow" id="svc-guides-title" data-reveal="fade">
+          {lang === 'fa' ? 'صفحات تخصصی مرتبط' : 'Specialist pages'}
+        </h2>
+        <ul class="svc-guides__grid" role="list">
+          {relatedLandings.map((lp) => (
+            <li class="d-card" data-reveal>
+              <a href={href(lang, lp.slug)} class="d-info-card__link svc-guides__link">
+                <div class="svc-guides__top">
+                  <h3 class="d-card__title svc-guides__name">{lp.content[lang].breadcrumbLabel}</h3>
+                  <span class="d-service-card__disc" aria-hidden="true"><Icon name="arrow" /></span>
+                </div>
+                <p class="svc-guides__desc">{lp.content[lang].seo.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
@@ -401,5 +426,52 @@ const keywords = [...(finglishPhrases[s.slug] ?? []), ...(location?.searchPhrase
     font-size: var(--fs-small);
     color: var(--ink-2);
     line-height: 1.7;
+  }
+
+  .svc-guides {
+    border-top: 1px solid var(--line);
+  }
+  .svc-guides__eyebrow {
+    margin-bottom: var(--stack-md);
+  }
+  .svc-guides__grid {
+    display: grid;
+    gap: clamp(1rem, 0.85rem + 0.8vw, 1.5rem);
+  }
+  @media (min-width: 720px) {
+    .svc-guides__grid:has(> :nth-child(2)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1020px) {
+    .svc-guides__grid:has(> :nth-child(3)) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .svc-guides__link {
+    gap: 0.6rem;
+  }
+  .svc-guides__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .svc-guides__name {
+    font-size: 1.06rem;
+    transition: color 0.25s ease;
+  }
+  .svc-guides__link:hover .svc-guides__name {
+    color: var(--green-deep);
+  }
+  .svc-guides__link:hover .d-service-card__disc {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .svc-guides__desc {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    line-height: 1.75;
   }
 </style>
