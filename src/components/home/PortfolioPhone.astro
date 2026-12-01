@@ -1,0 +1,80 @@
+---
+import type { PortfolioProject } from '@/data/portfolioShowcase';
+
+interface Props { project: PortfolioProject; index: number }
+const { project, index } = Astro.props;
+---
+<div class="portfolio-phone" data-phone data-index={index} data-active={index === 0 ? 'true' : 'false'} aria-hidden="true">
+  <div class="portfolio-phone__frame">
+    <div class="portfolio-phone__screen">
+      <img src={project.poster} width={project.width} height={project.height} alt="" loading="lazy" decoding="async" draggable="false" />
+      <video
+        data-src={project.video}
+        data-poster={project.poster}
+        width={project.width}
+        height={project.height}
+        muted playsinline loop preload="none"
+        disablepictureinpicture tabindex="-1"
+      ></video>
+    </div>
+    <span class="portfolio-phone__island"></span>
+  </div>
+</div>
+
+<style>
+  .portfolio-phone {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: var(--phone-width, 15rem);
+    aspect-ratio: 0.475;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 600ms var(--ease), opacity 450ms var(--ease);
+    backface-visibility: hidden;
+  }
+  .portfolio-phone[data-active='true'] { opacity: 1; }
+  .portfolio-phone__frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 7px;
+    border: 1px solid #9d9f9b;
+    border-radius: 34px;
+    background: #2b2e2d;
+    box-shadow: inset 0 0 0 2px #c3c5c0, inset 0 0 0 4px #454844, 0 18px 28px -18px #2b2e2d66;
+  }
+  .portfolio-phone__screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 27px;
+    background: #f4f0e7;
+    /* A small hardware inset keeps the island clear of the recorded website. */
+    padding-block: 18px 5px;
+  }
+  .portfolio-phone__screen img,
+  .portfolio-phone__screen video {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 23px);
+    object-fit: contain;
+  }
+  .portfolio-phone__screen video { opacity: 0; }
+  .portfolio-phone__screen video.is-playing { opacity: 1; }
+  .portfolio-phone__island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 27%;
+    height: 10px;
+    border-radius: 20px;
+    background: #202321;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-phone { transition: none; }
+  }
+</style>

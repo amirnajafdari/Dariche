@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PersianHero from '@/components/home/PersianHero.astro';
+import PortfolioShowcase from '@/components/home/PortfolioShowcase.astro';
 import HomeIntro from '@/components/home/HomeIntro.astro';
 import HomeFounders from '@/components/home/HomeFounders.astro';
 import HomeServices from '@/components/home/HomeServices.astro';
@@ -29,6 +30,7 @@ const studio = {
   schema={[studio, pricingCatalogSchema('fa'), faqSchema(persianHomeFaqs)]}
 >
   <PersianHero />
+  <PortfolioShowcase />
   <HomeIntro lang="fa" />
   <HomeFounders lang="fa" />
   <HomeServices lang="fa" />
