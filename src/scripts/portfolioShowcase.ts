@@ -8,6 +8,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
   const videos = [...root.querySelectorAll<HTMLVideoElement>('video')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-project-panel]')];
   const marks = [...root.querySelectorAll<HTMLElement>('[data-progress]')];
+  const selectors = [...root.querySelectorAll<HTMLButtonElement>('[data-portfolio-select]')];
   const previous = root.querySelector<HTMLButtonElement>('[data-portfolio-prev]')!;
   const next = root.querySelector<HTMLButtonElement>('[data-portfolio-next]')!;
   const toggle = root.querySelector<HTMLButtonElement>('[data-video-toggle]')!;
@@ -97,6 +98,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
       panel.inert = i !== selected;
       panel.setAttribute('aria-hidden', String(i !== selected));
       marks[i].dataset.current = String(i === selected);
+      selectors[i].setAttribute('aria-pressed', String(i === selected));
     });
     counter.textContent = digits.format(selected + 1);
     previous.disabled = selected === 0;
@@ -145,6 +147,9 @@ export function initPortfolioShowcase(root: HTMLElement) {
 
   previous.addEventListener('click', () => navigate(selected - 1), { signal });
   next.addEventListener('click', () => navigate(selected + 1), { signal });
+  selectors.forEach((button, index) => {
+    button.addEventListener('click', () => navigate(index), { signal });
+  });
   stage.addEventListener('keydown', (event) => {
     const target = event.key === 'ArrowLeft' ? selected + 1 : event.key === 'ArrowRight' ? selected - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? phones.length - 1 : null;
     if (target === null) return;
