@@ -4,6 +4,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
   root.dataset.initialized = 'true';
   const stage = root.querySelector<HTMLElement>('[data-portfolio-stage]')!;
   const layout = root.querySelector<HTMLElement>('.portfolio-showcase__layout')!;
+  const sticky = root.querySelector<HTMLElement>('.portfolio-showcase__sticky')!;
   const phones = [...root.querySelectorAll<HTMLElement>('[data-phone]')];
   const videos = [...root.querySelectorAll<HTMLVideoElement>('video')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-project-panel]')];
@@ -15,7 +16,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
   const counter = root.querySelector<HTMLElement>('[data-portfolio-counter]')!;
   const status = root.querySelector<HTMLElement>('[data-portfolio-status]')!;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 1100px) and (min-height: 740px) and (pointer: fine)');
+  const desktop = matchMedia('(min-width: 960px) and (min-height: 700px)');
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const controller = new AbortController();
   const { signal } = controller;
@@ -27,7 +28,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
   let playbackFailed = false;
   let pinned = false;
   let frame = 0;
-  let start = 0;
+  let headerHeight = 88;
   let travel = 1;
   let gesture: { id: number; x: number; y: number } | null = null;
   const clamp = (index: number) => Math.max(0, Math.min(phones.length - 1, index));
@@ -112,7 +113,8 @@ export function initPortfolioShowcase(root: HTMLElement) {
   function updateFromScroll() {
     frame = 0;
     if (!pinned) return;
-    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / travel));
+    // Read the wrapper's live position, including shifts above it and history restoration.
+    const progress = Math.max(0, Math.min(1, (headerHeight - root.getBoundingClientRect().top - root.clientTop) / travel));
     // Each project gets a readable interval, including both endpoints.
     select(Math.min(phones.length - 1, Math.floor(progress * phones.length)));
   }
@@ -122,15 +124,21 @@ export function initPortfolioShowcase(root: HTMLElement) {
   }
 
   function measure() {
-    const headerHeight = siteHeader?.getBoundingClientRect().height || 88;
+    headerHeight = siteHeader?.getBoundingClientRect().height || 88;
     root.style.setProperty('--portfolio-header', `${headerHeight}px`);
     const allowed = desktop.matches && !reducedMotion.matches;
     root.classList.toggle('is-pinned', allowed);
-    // At large text/zoom sizes keep normal scrolling rather than hiding content.
-    pinned = allowed && layout.scrollHeight + 48 <= window.innerHeight - headerHeight;
+    // The full six-project composition is slightly taller than a laptop viewport.
+    // Fit it uniformly instead of silently turning off the whole scroll experience.
+    // Measure layout dimensions, not the transformed bounds (which would feed back).
+    const styles = getComputedStyle(sticky);
+    const available = sticky.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+    const scale = Math.min(1, available / (layout.offsetHeight + 1));
+    // Keep natural/manual browsing when fitting would make the content too small.
+    pinned = allowed && scale >= (window.innerWidth >= 1100 ? .8 : .85);
+    root.style.setProperty('--portfolio-scale', String(pinned ? scale : 1));
     root.classList.toggle('is-pinned', pinned);
-    start = root.getBoundingClientRect().top + window.scrollY - headerHeight;
-    travel = Math.max(1, root.offsetHeight - (window.innerHeight - headerHeight));
+    travel = Math.max(1, root.clientHeight - sticky.offsetHeight);
     positionPhones();
     scheduleScroll();
   }
@@ -141,6 +149,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
     // Manual navigation repositions native scroll progress, without a competing scroll animation.
     if (pinned) {
       const center = (target + .5) / phones.length;
+      const start = root.getBoundingClientRect().top + window.scrollY + root.clientTop - headerHeight;
       window.scrollTo({ top: start + center * travel, behavior: 'instant' });
     }
   }
@@ -202,6 +211,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
   window.addEventListener('scroll', scheduleScroll, { passive: true, signal });
   window.addEventListener('resize', measure, { passive: true, signal });
   window.addEventListener('pageshow', () => { measure(); syncMedia(); }, { signal });
+  window.addEventListener('load', measure, { once: true, signal });
   document.addEventListener('visibilitychange', syncMedia, { signal });
   reducedMotion.addEventListener('change', () => {
     pausedByUser = reducedMotion.matches;
