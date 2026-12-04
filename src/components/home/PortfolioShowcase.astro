@@ -1,10 +1,87 @@
 ---
-import { portfolioShowcase } from '@/data/portfolioShowcase';
+import type { Lang } from '@/i18n';
+import { getPortfolioShowcase } from '@/data/portfolioShowcase';
 import PortfolioPhone from './PortfolioPhone.astro';
 import PrimaryButton from '../PrimaryButton.astro';
-const digits = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 });
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'fa' } = Astro.props;
+const fa = lang === 'fa';
+const projects = getPortfolioShowcase(lang);
+const digits = new Intl.NumberFormat(fa ? 'fa-IR' : 'en-GB', { minimumIntegerDigits: 2 });
+const t = fa
+  ? {
+      eyebrow: 'نمونه‌کارهای ما',
+      titleA: 'هر پروژه،',
+      titleB: 'یه داستان متفاوت.',
+      intro: 'از کافه و سالن زیبایی گرفته تا کسب‌وکارهای خدماتی؛ اینا چندتا از سایت‌هایی هستن که با توجه به شخصیت و نیاز هر بیزینس طراحی کردیم.',
+      previewA: 'طراحی برای دنیای واقعی',
+      previewB: 'نمایش روی موبایل',
+      gallery: 'گالری',
+      stageLabel: 'نمایش سایت‌ها روی موبایل',
+      help: 'برای دیدن کار بعدی، بکش یا از دکمه‌ها استفاده کن.',
+      pause: 'توقف ویدیو',
+      play: 'پخش ویدیو',
+      replay: 'پخش دوباره ویدیو',
+      did: 'کاری که کردیم',
+      features: 'ویژگی‌های پروژه',
+      visit: 'دیدن سایت',
+      visitLabel: (name: string) => `دیدن سایت ${name} (در پنجره جدید)`,
+      nav: 'انتخاب نمونه‌کار',
+      prev: 'قبلی',
+      prevLabel: 'پروژه قبلی',
+      next: 'بعدی',
+      nextLabel: 'پروژه بعدی',
+      picker: 'انتخاب مستقیم پروژه',
+      noscript: 'برای دیدن همهٔ سایت‌ها:',
+      stageTemplate: 'نمایش سایت {name} روی موبایل',
+      statusTemplate: 'پروژه {n} از {total}، {name}',
+    }
+  : {
+      eyebrow: 'Our work',
+      titleA: 'Every project,',
+      titleB: 'a different story.',
+      intro: 'From cafés and beauty salons to service businesses — here are a few of the sites we’ve designed around each business’s personality and needs.',
+      previewA: 'Designed for the real world',
+      previewB: 'Shown on mobile',
+      gallery: 'gallery',
+      stageLabel: 'Websites shown on mobile',
+      help: 'Swipe or use the buttons to see the next project.',
+      pause: 'Pause video',
+      play: 'Play video',
+      replay: 'Play video again',
+      did: 'What we did',
+      features: 'Project features',
+      visit: 'Visit site',
+      visitLabel: (name: string) => `Visit ${name} (opens in a new window)`,
+      nav: 'Choose a project',
+      prev: 'Previous',
+      prevLabel: 'Previous project',
+      next: 'Next',
+      nextLabel: 'Next project',
+      picker: 'Jump to a project',
+      noscript: 'See all the sites:',
+      stageTemplate: '{name} shown on mobile',
+      statusTemplate: 'Project {n} of {total}, {name}',
+    };
 ---
-<section class="portfolio-showcase" data-portfolio-showcase id="selected-work" lang="fa" dir="rtl" aria-labelledby="portfolio-title">
+<section
+  class="portfolio-showcase"
+  data-portfolio-showcase
+  id="selected-work"
+  lang={fa ? 'fa' : 'en-GB'}
+  dir={fa ? 'rtl' : 'ltr'}
+  aria-labelledby="portfolio-title"
+  data-locale={fa ? 'fa-IR' : 'en-GB'}
+  data-rtl={fa ? 'true' : 'false'}
+  data-str-pause={t.pause}
+  data-str-play={t.play}
+  data-str-replay={t.replay}
+  data-str-stage={t.stageTemplate}
+  data-str-status={t.statusTemplate}
+>
   <script is:inline>
     // Reserve the scroll track before browser scroll restoration or first paint.
     // The controller fits the existing composition, or falls back for enlarged text.
@@ -15,54 +92,54 @@ const digits = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 });
   <div class="portfolio-showcase__sticky">
     <div class="container portfolio-showcase__layout">
       <header class="portfolio-showcase__heading">
-        <p class="eyebrow">نمونه‌کارهای ما</p>
-        <h2 id="portfolio-title">هر پروژه،<br /><strong>یه داستان متفاوت.</strong></h2>
-        <p class="portfolio-showcase__intro">از کافه و سالن زیبایی گرفته تا کسب‌وکارهای خدماتی؛ اینا چندتا از سایت‌هایی هستن که با توجه به شخصیت و نیاز هر بیزینس طراحی کردیم.</p>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 id="portfolio-title">{t.titleA}<br /><strong>{t.titleB}</strong></h2>
+        <p class="portfolio-showcase__intro">{t.intro}</p>
       </header>
 
       <div class="portfolio-showcase__visual">
-        <p class="portfolio-showcase__preview-label">طراحی برای دنیای واقعی <span>نمایش روی موبایل</span></p>
-        <div class="portfolio-showcase__stage" data-portfolio-stage tabindex="0" role="region" aria-roledescription="گالری" aria-label="نمایش سایت‌ها روی موبایل" aria-describedby="portfolio-help">
-          {portfolioShowcase.map((project, index) => <PortfolioPhone project={project} index={index} />)}
+        <p class="portfolio-showcase__preview-label">{t.previewA} <span>{t.previewB}</span></p>
+        <div class="portfolio-showcase__stage" data-portfolio-stage tabindex="0" role="region" aria-roledescription={t.gallery} aria-label={t.stageLabel} aria-describedby="portfolio-help">
+          {projects.map((project, index) => <PortfolioPhone project={project} index={index} />)}
         </div>
         <div class="portfolio-showcase__visual-footer">
-          <p id="portfolio-help">برای دیدن کار بعدی، بکش یا از دکمه‌ها استفاده کن.</p>
-          <button type="button" data-video-toggle aria-pressed="false">توقف ویدیو</button>
+          <p id="portfolio-help">{t.help}</p>
+          <button type="button" data-video-toggle aria-pressed="false">{t.pause}</button>
         </div>
       </div>
 
       <div class="portfolio-showcase__details" data-portfolio-details>
-        {portfolioShowcase.map((project, index) => (
+        {projects.map((project, index) => (
           <article id={`portfolio-project-${project.slug}`} class="portfolio-showcase__project" data-project-panel aria-hidden={index !== 0 ? 'true' : undefined} inert={index !== 0}>
             <div>
               <h3><bdi dir="ltr" lang="en">{project.name}</bdi></h3>
               <p class="portfolio-showcase__category">{project.category}<span aria-hidden="true"> · </span>{project.location}</p>
             </div>
             <p class="portfolio-showcase__description">{project.description}</p>
-            <p class="portfolio-showcase__services"><span>کاری که کردیم</span> {project.services}</p>
-            <ul class="portfolio-showcase__features" aria-label="ویژگی‌های پروژه">
+            <p class="portfolio-showcase__services"><span>{t.did}</span> {project.services}</p>
+            <ul class="portfolio-showcase__features" aria-label={t.features}>
               {project.features.map((feature) => <li>{feature}</li>)}
             </ul>
             <div class="portfolio-showcase__link">
-              <PrimaryButton href={project.url} external icon="none" aria-label={`دیدن سایت ${project.name} (در پنجره جدید)`}>دیدن سایت</PrimaryButton>
+              <PrimaryButton href={project.url} external icon="none" aria-label={t.visitLabel(project.name)}>{t.visit}</PrimaryButton>
               <span dir="ltr" class="portfolio-showcase__domain">{new URL(project.url).hostname}</span>
             </div>
           </article>
         ))}
       </div>
 
-      <nav class="portfolio-showcase__navigation" aria-label="انتخاب نمونه‌کار">
+      <nav class="portfolio-showcase__navigation" aria-label={t.nav}>
         <div class="portfolio-showcase__arrows">
-          <button type="button" data-portfolio-prev aria-label="پروژه قبلی" disabled>قبلی</button>
-          <button type="button" data-portfolio-next aria-label="پروژه بعدی">بعدی</button>
+          <button type="button" data-portfolio-prev aria-label={t.prevLabel} disabled>{t.prev}</button>
+          <button type="button" data-portfolio-next aria-label={t.nextLabel}>{t.next}</button>
         </div>
         <div class="portfolio-showcase__progress" aria-hidden="true">
-          {portfolioShowcase.map((_, index) => <span data-progress data-current={index === 0 ? 'true' : 'false'}></span>)}
+          {projects.map((_, index) => <span data-progress data-current={index === 0 ? 'true' : 'false'}></span>)}
         </div>
-        <p class="portfolio-showcase__counter" dir="ltr"><span data-portfolio-counter>{digits.format(1)}</span><span> / {digits.format(portfolioShowcase.length)}</span></p>
+        <p class="portfolio-showcase__counter" dir="ltr"><span data-portfolio-counter>{digits.format(1)}</span><span> / {digits.format(projects.length)}</span></p>
       </nav>
-      <div class="portfolio-showcase__picker" role="group" aria-label="انتخاب مستقیم پروژه">
-        {portfolioShowcase.map((project, index) => (
+      <div class="portfolio-showcase__picker" role="group" aria-label={t.picker}>
+        {projects.map((project, index) => (
           <button type="button" data-portfolio-select={index} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`portfolio-project-${project.slug}`}>
             <bdi dir="ltr" lang="en">{project.name}</bdi>
             <span>{project.category}</span>
@@ -70,7 +147,7 @@ const digits = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 });
         ))}
       </div>
       <p class="sr-only" data-portfolio-status role="status" aria-atomic="true"></p>
-      <noscript><p>برای دیدن همهٔ سایت‌ها:</p><ul>{portfolioShowcase.map((project) => <li><a class="link" href={project.url}><bdi>{project.name}</bdi></a></li>)}</ul></noscript>
+      <noscript><p>{t.noscript}</p><ul>{projects.map((project) => <li><a class="link" href={project.url}><bdi>{project.name}</bdi></a></li>)}</ul></noscript>
     </div>
   </div>
 </section>
@@ -89,6 +166,8 @@ const digits = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 });
   .portfolio-showcase__heading { display: grid; gap: 1rem; }
   .portfolio-showcase__heading .eyebrow { color: var(--green); }
   .portfolio-showcase h2 { font-family: var(--font-fa); font-size: clamp(2.15rem, 3.2vw, 3.6rem); font-weight: 300; line-height: 1.35; }
+  .portfolio-showcase[lang='en-GB'] h2 { font-family: var(--font-en); line-height: 1.12; letter-spacing: -0.03em; }
+  .portfolio-showcase[lang='en-GB'] .portfolio-showcase__intro { line-height: 1.7; }
   .portfolio-showcase h2 strong { font-weight: 750; color: var(--green-deep); }
   .portfolio-showcase__intro { max-width: 34rem; color: var(--ink-2); font-size: 1rem; line-height: 1.9; }
   .portfolio-showcase__visual { min-width: 0; align-self: center; }

@@ -5,6 +5,7 @@ import { homeFaqs } from '@/data/faqs';
 import { faqSchema, pricingCatalogSchema, professionalService } from '@/lib/schema';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
+import PortfolioShowcase from '@/components/home/PortfolioShowcase.astro';
 import HomeIntro from '@/components/home/HomeIntro.astro';
 import HomeFounders from '@/components/home/HomeFounders.astro';
 import HomeServices from '@/components/home/HomeServices.astro';
@@ -27,6 +28,7 @@ const faqs = homeFaqs[lang];
   schema={[professionalService(lang), pricingCatalogSchema(lang), faqSchema(faqs)]}
 >
   <Hero lang={lang} />
+  <PortfolioShowcase lang={lang} />
   <HomeIntro lang={lang} />
   <HomeFounders lang={lang} />
   <HomeServices lang={lang} />

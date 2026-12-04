@@ -21,7 +21,12 @@ export function initPortfolioShowcase(root: HTMLElement) {
   const controller = new AbortController();
   const { signal } = controller;
   const siteHeader = document.querySelector<HTMLElement>('header.site-header');
-  const digits = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 });
+  // Language-specific text comes from the section's data attributes (see PortfolioShowcase.astro).
+  const str = root.dataset;
+  const rtl = str.rtl !== 'false';
+  const digits = new Intl.NumberFormat(str.locale || 'fa-IR', { minimumIntegerDigits: 2 });
+  const fill = (template: string | undefined, values: Record<string, string>) =>
+    (template ?? '').replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
   let selected = 0;
   let visible = false;
   let pausedByUser = reducedMotion.matches || !!connection?.saveData;
@@ -34,7 +39,7 @@ export function initPortfolioShowcase(root: HTMLElement) {
   const clamp = (index: number) => Math.max(0, Math.min(phones.length - 1, index));
 
   function updateToggle() {
-    toggle.textContent = playbackFailed ? 'پخش دوباره ویدیو' : pausedByUser ? 'پخش ویدیو' : 'توقف ویدیو';
+    toggle.textContent = (playbackFailed ? str.strReplay : pausedByUser ? str.strPlay : str.strPause) ?? '';
     toggle.setAttribute('aria-pressed', String(pausedByUser || playbackFailed));
   }
 
@@ -104,8 +109,9 @@ export function initPortfolioShowcase(root: HTMLElement) {
     counter.textContent = digits.format(selected + 1);
     previous.disabled = selected === 0;
     next.disabled = selected === phones.length - 1;
-    stage.setAttribute('aria-label', `نمایش سایت ${panels[selected].querySelector('h3')!.textContent} روی موبایل`);
-    if (announce) status.textContent = `پروژه ${digits.format(selected + 1)} از ${digits.format(phones.length)}، ${panels[selected].querySelector('h3')!.textContent}`;
+    const name = panels[selected].querySelector('h3')!.textContent ?? '';
+    stage.setAttribute('aria-label', fill(str.strStage, { name }));
+    if (announce) status.textContent = fill(str.strStatus, { n: digits.format(selected + 1), total: digits.format(phones.length), name });
     positionPhones();
     syncMedia();
   }
@@ -160,7 +166,10 @@ export function initPortfolioShowcase(root: HTMLElement) {
     button.addEventListener('click', () => navigate(index), { signal });
   });
   stage.addEventListener('keydown', (event) => {
-    const target = event.key === 'ArrowLeft' ? selected + 1 : event.key === 'ArrowRight' ? selected - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? phones.length - 1 : null;
+    // "Forward" follows reading direction: left in Persian, right in English.
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const target = event.key === forward ? selected + 1 : event.key === back ? selected - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? phones.length - 1 : null;
     if (target === null) return;
     event.preventDefault();
     navigate(target);
