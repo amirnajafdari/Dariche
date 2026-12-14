@@ -3,6 +3,7 @@ import { href, langMeta, languages, type Lang } from '@/i18n';
 import { site, visible } from '@/data/site';
 import { services } from '@/data/services';
 import { landingPages } from '@/data/landingPages';
+import { cityLandingPages } from '@/data/cityLandingPages';
 import { caseStudies } from '@/data/caseStudies';
 import { posts, translationOf } from '@/data/blog';
 import { locationPages } from '@/data/locations';
@@ -19,6 +20,7 @@ export const GET: APIRoute = () => {
     both('services'),
     ...services.map((s) => both(s.slug)),
     ...landingPages.map((lp) => both(lp.slug)),
+    ...cityLandingPages.map((c) => both(c.slug)),
     ...locationPages.map((l) => both(`${l.service}/${l.city}`)),
     both('work'),
     // sample case studies are noindex — keep them out until they are real

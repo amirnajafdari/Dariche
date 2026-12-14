@@ -1,0 +1,10 @@
+---
+import { getStaticLangPaths, type Lang } from '@/i18n';
+import { getCityLandingPage } from '@/data/cityLandingPages';
+import CityLandingPage from '@/components/city/CityLandingPage.astro';
+
+export const getStaticPaths = getStaticLangPaths;
+const lang = Astro.params.lang as Lang;
+const city = getCityLandingPage('web-design-london');
+---
+<CityLandingPage lang={lang} city={city} />

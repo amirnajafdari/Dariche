@@ -277,6 +277,11 @@ export const landingPages: LandingPageData[] = [
             path: 'pricing',
           },
           {
+            label: 'طراحی سایت در لندن برای کسب‌وکارهای ایرانی',
+            description: 'خدمات طراحی سایت، فروشگاه اینترنتی، سئو و پشتیبانی برای بیزینس‌های فعال در مناطق مختلف لندن.',
+            path: 'web-design-london',
+          },
+          {
             label: 'اینستاگرام دارم؛ واقعاً به سایت هم نیاز دارم؟',
             description: 'بررسی نقش سایت در کنار اینستاگرام برای کسب‌وکارهای کوچک در بریتانیا.',
             path: 'blog/instagram-vs-website-small-business-uk',
@@ -436,6 +441,11 @@ export const landingPages: LandingPageData[] = [
             label: 'Pricing & Packages',
             description: 'Clear one-off pricing and optional monthly support packages.',
             path: 'pricing',
+          },
+          {
+            label: 'Website Design in London',
+            description: 'Remote website design, ecommerce and local SEO tailored for independent businesses across London.',
+            path: 'web-design-london',
           },
           {
             label: 'Instagram vs Website: Does Your Small Business Really Need Both?',

@@ -1,0 +1,1279 @@
+---
+import { href, num, type Lang } from '@/i18n';
+import { useTranslations } from '@/i18n/ui';
+import { WHATSAPP_URL, phoneUrl, site } from '@/data/site';
+import { getService } from '@/data/services';
+import { getCaseStudy } from '@/data/caseStudies';
+import type { CityLandingPageData } from '@/data/cityLandingPages';
+import { cityServiceSchema, faqSchema } from '@/lib/schema';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import SecondaryButton from '@/components/SecondaryButton.astro';
+import ProjectVisual from '@/components/ProjectVisual.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import PersianText from '@/components/home/PersianText.astro';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  city: CityLandingPageData;
+}
+
+const { lang, city } = Astro.props;
+const t = useTranslations(lang);
+const isFa = lang === 'fa';
+const c = city.content[lang];
+const heroImg = city.heroImage[lang];
+const webDesignSvc = getService('web-design');
+
+const crumbs = [
+  ...(webDesignSvc ? [{ name: webDesignSvc.name[lang], path: href(lang, webDesignSvc.slug) }] : []),
+  { name: c.breadcrumbLabel, path: href(lang, city.slug) },
+];
+
+const portfolioEntries = c.portfolioSection.items.map((item) => ({
+  ...item,
+  study: getCaseStudy(item.slug),
+}));
+
+const viewProjectLabel = isFa ? 'مشاهده جزئیات پروژه' : 'View project';
+const pricingDetailsLabel = isFa ? 'جزئیات پکیج' : 'See details';
+---
+<BaseLayout
+  lang={lang}
+  path={city.slug}
+  title={c.seo.title}
+  description={c.seo.description}
+  breadcrumbs={crumbs}
+  schema={[cityServiceSchema(city, lang), faqSchema(c.faqSection.items)]}
+  image={heroImg.src}
+  imageWidth={heroImg.width}
+  imageHeight={heroImg.height}
+  imageAlt={heroImg.alt[lang]}
+>
+  <!-- 01 — Hero -->
+  <section class="city-hero" aria-labelledby="city-hero-title">
+    <div class="container">
+      <Breadcrumbs lang={lang} items={crumbs} />
+
+      <div class="city-hero__grid">
+        <div class="city-hero__content">
+          <p class="city-eyebrow" data-reveal="fade">
+            <span class="city-eyebrow__dot" aria-hidden="true"></span>
+            <span>{c.eyebrow}</span>
+          </p>
+
+          <h1 class="display city-hero__title" id="city-hero-title">
+            {isFa ? <PersianText text={c.hero.h1} /> : c.hero.h1}
+          </h1>
+
+          <p class="city-hero__subtitle" data-reveal>
+            {isFa ? <PersianText text={c.hero.subtitle} /> : c.hero.subtitle}
+          </p>
+
+          <div class="city-hero__copy" data-reveal>
+            {c.hero.paragraphs.map((p) => (
+              <p>{isFa ? <PersianText text={p} /> : p}</p>
+            ))}
+          </div>
+
+          <div class="btn-row city-hero__actions" data-reveal data-hide-wa>
+            <WhatsAppButton
+              lang={lang}
+              variant="primary"
+              urlOverride={WHATSAPP_URL}
+              label={c.hero.primaryCta}
+            />
+            <SecondaryButton href={href(lang, 'work')} icon="arrow">
+              {c.hero.secondaryCta}
+            </SecondaryButton>
+          </div>
+        </div>
+
+        <figure class="city-hero__media" data-reveal>
+          <div class="city-frame city-frame--portrait">
+            <img
+              src={heroImg.src}
+              width={heroImg.width}
+              height={heroImg.height}
+              alt={heroImg.alt[lang]}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — Why Your City Business Needs a Professional Website -->
+  <section class="section--sm city-band city-band--tinted" aria-labelledby="city-why-title">
+    <div class="container city-editorial">
+      <figure class="city-editorial__media" data-reveal>
+        <div class="city-frame city-frame--portrait">
+          <img
+            src={city.images.whyCity.src}
+            width={city.images.whyCity.width}
+            height={city.images.whyCity.height}
+            alt={city.images.whyCity.alt[lang]}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+
+      <div class="city-editorial__body">
+        <p class="eyebrow" data-reveal="fade">{c.whyCity.eyebrow}</p>
+        <h2 class="h2 city-title" id="city-why-title" data-reveal>
+          {isFa ? <PersianText text={c.whyCity.heading} /> : c.whyCity.heading}
+        </h2>
+
+        <div class="city-prose" data-reveal>
+          {c.whyCity.paragraphsBeforeSearch.map((p) => (
+            <p>{isFa ? <PersianText text={p} /> : p}</p>
+          ))}
+        </div>
+
+        {c.whyCity.searchExamples && c.whyCity.searchExamples.length > 0 && (
+          <ul class="city-searches" role="list" data-reveal>
+            {c.whyCity.searchExamples.map((term) => (
+              <li class="city-search-chip" dir="ltr" lang="en-GB">
+                <svg class="city-search-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <span>{term}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {c.whyCity.paragraphsAfterSearch && c.whyCity.paragraphsAfterSearch.length > 0 && (
+          <div class="city-prose" data-reveal>
+            {c.whyCity.paragraphsAfterSearch.map((p) => (
+              <p>{isFa ? <PersianText text={p} /> : p}</p>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — Persian Communication, UK-Focused Design / Positioning -->
+  <section class="section--sm city-band" aria-labelledby="city-positioning-title">
+    <div class="container city-editorial city-editorial--reverse">
+      <div class="city-editorial__body">
+        <p class="eyebrow" data-reveal="fade">{c.positioning.eyebrow}</p>
+        <h2 class="h2 city-title" id="city-positioning-title" data-reveal>
+          {isFa ? <PersianText text={c.positioning.heading} /> : c.positioning.heading}
+        </h2>
+        <div class="city-prose city-prose--accent" data-reveal>
+          {c.positioning.paragraphs.map((p) => (
+            <p>{isFa ? <PersianText text={p} /> : p}</p>
+          ))}
+        </div>
+      </div>
+
+      <figure class="city-editorial__media" data-reveal>
+        <div class="city-frame city-frame--square">
+          <img
+            src={city.images.positioning.src}
+            width={city.images.positioning.width}
+            height={city.images.positioning.height}
+            alt={city.images.positioning.alt[lang]}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 — Our Services -->
+  <section class="section--sm city-band city-band--tinted" aria-labelledby="city-services-title">
+    <div class="container">
+      <header class="city-head">
+        <p class="eyebrow" data-reveal="fade">{c.servicesSection.eyebrow}</p>
+        <h2 class="h2 city-title" id="city-services-title" data-reveal>
+          {isFa ? <PersianText text={c.servicesSection.heading} /> : c.servicesSection.heading}
+        </h2>
+      </header>
+
+      <div class="city-services-grid">
+        {c.servicesSection.items.map((svc, idx) => (
+          <article class="d-card d-service-card city-service-card" data-reveal style={`--delay:${(idx % 3) * 0.05}s`}>
+            <a href={href(lang, svc.hrefPath)} class="d-service-card__link city-service-card__link">
+              <div class="d-service-card__top">
+                <span class="d-service-card__num">{num(lang, String(idx + 1).padStart(2, '0'))}</span>
+                <span class="d-service-card__disc" aria-hidden="true">
+                  <Icon name="arrow" />
+                </span>
+              </div>
+              <h3 class="d-card__title d-service-card__title">
+                {isFa ? <PersianText text={svc.title} /> : svc.title}
+              </h3>
+              <div class="city-card-paragraphs">
+                {svc.paragraphs.map((p) => (
+                  <p class="d-service-card__desc">{isFa ? <PersianText text={p} /> : p}</p>
+                ))}
+              </div>
+              <span class="d-service-card__foot">
+                <span class="d-service-card__cta">{svc.linkLabel}</span>
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — Industries We Work With -->
+  <section class="section--sm city-band" aria-labelledby="city-industries-title">
+    <div class="container">
+      <header class="city-head">
+        <p class="eyebrow" data-reveal="fade">{c.industriesSection.eyebrow}</p>
+        <h2 class="h2 city-title" id="city-industries-title" data-reveal>
+          {isFa ? <PersianText text={c.industriesSection.heading} /> : c.industriesSection.heading}
+        </h2>
+      </header>
+
+      <div class="city-industries-grid">
+        {c.industriesSection.items.map((ind, idx) => (
+          <article class="city-industry" data-reveal style={`--delay:${(idx % 2) * 0.06}s`}>
+            <div class="city-industry__bar">
+              <span class="city-industry__index">{num(lang, String(idx + 1).padStart(2, '0'))}</span>
+              <span class:list={['city-industry__dot', { 'city-industry__dot--crimson': idx % 2 === 1 }]} aria-hidden="true"></span>
+            </div>
+            <h3 class="city-industry__title">
+              {isFa ? <PersianText text={ind.title} /> : ind.title}
+            </h3>
+            <div class="city-card-paragraphs">
+              {ind.paragraphs.map((p) => (
+                <p>{isFa ? <PersianText text={p} /> : p}</p>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — London Areas -->
+  <section class="section--sm city-band city-band--tinted" aria-labelledby="city-areas-title">
+    <div class="container">
+      <div class="city-split-head">
+        <div class="city-split-head__lead">
+          <p class="eyebrow" data-reveal="fade">{c.areasSection.eyebrow}</p>
+          <h2 class="h2 city-title" id="city-areas-title" data-reveal>
+            {isFa ? <PersianText text={c.areasSection.heading} /> : c.areasSection.heading}
+          </h2>
+        </div>
+        <div class="city-prose" data-reveal>
+          {c.areasSection.intro.map((p) => (
+            <p>{isFa ? <PersianText text={p} /> : p}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="city-areas-grid">
+        {c.areasSection.groups.map((group, idx) => (
+          <article class:list={['d-card d-info-card city-area-card', idx >= 3 ? 'city-area-card--wide' : '']} data-reveal style={`--delay:${idx * 0.04}s`}>
+            <div class="city-area-card__head">
+              <span class="city-area-card__pin" aria-hidden="true"></span>
+              <h3 class="city-area-card__title">{group.region}</h3>
+            </div>
+            <ul class="city-boroughs" role="list">
+              {group.boroughs.map((borough) => (
+                <li class="city-borough-tag" dir="ltr" lang="en-GB">{borough}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <aside class="city-remote-note" data-reveal>
+        {c.areasSection.remoteNote.map((p) => (
+          <p>{isFa ? <PersianText text={p} /> : p}</p>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <!-- 07 — Our Portfolio -->
+  <section class="section--sm city-band" aria-labelledby="city-portfolio-title">
+    <div class="container">
+      <div class="city-split-head">
+        <div class="city-split-head__lead">
+          <p class="eyebrow" data-reveal="fade">{c.portfolioSection.eyebrow}</p>
+          <h2 class="h2 city-title" id="city-portfolio-title" data-reveal>
+            {isFa ? <PersianText text={c.portfolioSection.heading} /> : c.portfolioSection.heading}
+          </h2>
+        </div>
+        <div class="city-prose" data-reveal>
+          {c.portfolioSection.intro.map((p) => (
+            <p>{isFa ? <PersianText text={p} /> : p}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="city-work-grid">
+        {portfolioEntries.map((item, idx) => {
+          const study = item.study;
+          const workUrl = study ? href(lang, `work/${study.slug}`) : href(lang, 'work');
+          return (
+            <article class="city-work-card" data-reveal style={`--delay:${(idx % 2) * 0.05}s`}>
+              {study && (
+                <div class="city-work-card__pane">
+                  <ProjectVisual cs={study} lang={lang} sizes="(min-width: 760px) 48vw, 100vw" />
+                </div>
+              )}
+              <div class="city-work-card__body">
+                {study && (
+                  <p class="city-work-card__meta">
+                    <span>{study.industry[lang]}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{study.location[lang]}</span>
+                  </p>
+                )}
+                <h3 class="city-work-card__title">
+                  <a href={workUrl} class="city-work-card__link" dir="ltr" lang="en-GB">
+                    {item.title}
+                  </a>
+                </h3>
+                <p class="city-work-card__desc">
+                  {isFa ? <PersianText text={item.description} /> : item.description}
+                </p>
+                <p class="city-work-card__foot">
+                  <span>{viewProjectLabel}</span>
+                  <span class="city-work-card__arrow" aria-hidden="true">
+                    <Icon name="arrow" />
+                  </span>
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="city-portfolio-footer" data-reveal>
+        <p class="city-disclaimer">
+          {isFa ? <PersianText text={c.portfolioSection.disclaimer} /> : c.portfolioSection.disclaimer}
+        </p>
+        <SecondaryButton href={href(lang, 'work')} icon="arrow">
+          {c.portfolioSection.ctaLabel}
+        </SecondaryButton>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — Website Design Pricing -->
+  <section class="section--sm city-band city-band--tinted" id="pricing" aria-labelledby="city-pricing-title">
+    <div class="container">
+      <div class="city-split-head">
+        <div class="city-split-head__lead">
+          <p class="eyebrow" data-reveal="fade">{c.pricingSection.eyebrow}</p>
+          <h2 class="h2 city-title" id="city-pricing-title" data-reveal>
+            {isFa ? <PersianText text={c.pricingSection.heading} /> : c.pricingSection.heading}
+          </h2>
+        </div>
+        <div class="city-prose" data-reveal>
+          {c.pricingSection.intro.map((p) => (
+            <p>{isFa ? <PersianText text={p} /> : p}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="city-pricing-grid">
+        {c.pricingSection.items.map((item, idx) => (
+          <article
+            class:list={['d-card d-price-card d-price-card--compact city-price-card', { 'd-card--featured': item.featured }]}
+            data-reveal
+            style={`--delay:${idx * 0.05}s`}
+          >
+            <header class="d-price-card__head">
+              <span class="d-service-card__num">{num(lang, String(idx + 1).padStart(2, '0'))}</span>
+              <h3 class="d-card__title city-price-card__title">
+                {isFa ? <PersianText text={item.service} /> : item.service}
+              </h3>
+            </header>
+            <p class="d-price-card__price-tray">
+              <bdi dir="ltr" class="d-price-card__amount">{item.price}</bdi>
+              {item.billingNote && <span class="d-price-card__period">{item.billingNote}</span>}
+            </p>
+            <div class="d-price-card__cta">
+              <a href={`${href(lang, 'pricing')}${item.anchor}`} class="link-arrow city-price-card__link">
+                <span>{pricingDetailsLabel}</span>
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="city-pricing-footer" data-reveal>
+        <div class="city-pricing-notes">
+          {c.pricingSection.notes.map((note) => (
+            <p>{isFa ? <PersianText text={note} /> : note}</p>
+          ))}
+        </div>
+        <SecondaryButton href={href(lang, 'pricing')} icon="arrow">
+          {c.pricingSection.ctaLabel}
+        </SecondaryButton>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — How We Work -->
+  <section class="section--sm city-band" aria-labelledby="city-process-title">
+    <div class="container city-process">
+      <div class="city-process__aside">
+        <p class="eyebrow" data-reveal="fade">{c.processSection.eyebrow}</p>
+        <h2 class="h2 city-title" id="city-process-title" data-reveal>
+          {isFa ? <PersianText text={c.processSection.heading} /> : c.processSection.heading}
+        </h2>
+        <figure class="city-process__media" data-reveal>
+          <div class="city-frame city-frame--square">
+            <img
+              src={city.images.process.src}
+              width={city.images.process.width}
+              height={city.images.process.height}
+              alt={city.images.process.alt[lang]}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </figure>
+      </div>
+
+      <ol class="city-timeline" role="list">
+        {c.processSection.steps.map((step, idx) => (
+          <li class="city-timeline__item" data-reveal style={`--delay:${idx * 0.05}s`}>
+            <div class="city-timeline__marker" aria-hidden="true">
+              <span>{num(lang, String(idx + 1).padStart(2, '0'))}</span>
+            </div>
+            <div class="city-timeline__content">
+              <h3 class="city-timeline__title">
+                {isFa ? <PersianText text={step.title} /> : step.title}
+              </h3>
+              <div class="city-card-paragraphs">
+                {step.paragraphs.map((p) => (
+                  <p>{isFa ? <PersianText text={p} /> : p}</p>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 — Why Daricheh (when provided in city copy) -->
+  {c.whyDarichehSection && (
+    <section class="section--sm city-band city-band--tinted" aria-labelledby="city-why-daricheh-title">
+      <div class="container">
+        <header class="city-head">
+          <p class="eyebrow" data-reveal="fade">{c.whyDarichehSection.eyebrow}</p>
+          <h2 class="h2 city-title" id="city-why-daricheh-title" data-reveal>
+            {isFa ? <PersianText text={c.whyDarichehSection.heading} /> : c.whyDarichehSection.heading}
+          </h2>
+        </header>
+
+        <div class="city-pillars-grid">
+          {c.whyDarichehSection.items.map((item, idx) => (
+            <article class="d-card d-info-card city-pillar" data-reveal style={`--delay:${(idx % 2) * 0.05}s`}>
+              <span class="d-service-card__num">{num(lang, String(idx + 1).padStart(2, '0'))}</span>
+              <h3 class="d-card__title">{isFa ? <PersianText text={item.title} /> : item.title}</h3>
+              <div class="city-card-paragraphs">
+                {item.paragraphs.map((p) => (
+                  <p>{isFa ? <PersianText text={p} /> : p}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 11 — FAQs -->
+  <div class:list={['city-faq-wrap', { 'city-faq-wrap--tinted': !c.whyDarichehSection }]}>
+    <FaqSection lang={lang} items={c.faqSection.items} title={c.faqSection.heading} compact />
+  </div>
+
+  <!-- 12 — Final CTA -->
+  <section class="section--sm city-final" aria-labelledby="city-final-title" data-hide-wa>
+    <div class="container">
+      <div class="d-card d-card--featured city-final__card" data-reveal>
+        <div class="city-final__copy">
+          <h2 class="h2 city-final__title" id="city-final-title">
+            {isFa ? <PersianText text={c.finalCta.heading} /> : c.finalCta.heading}
+          </h2>
+          <div class="city-prose">
+            {c.finalCta.paragraphs.map((p) => (
+              <p>{isFa ? <PersianText text={p} /> : p}</p>
+            ))}
+          </div>
+        </div>
+
+        <div class="city-final__actions">
+          <div class="btn-row">
+            <WhatsAppButton
+              lang={lang}
+              variant="primary"
+              urlOverride={WHATSAPP_URL}
+              label={c.finalCta.primaryCta}
+            />
+            <SecondaryButton href={href(lang, 'pricing')} icon="arrow">
+              {c.finalCta.secondaryCta}
+            </SecondaryButton>
+          </div>
+          <div class="city-final__sublinks">
+            <a href={href(lang, 'contact')} class="link-arrow city-final__sublink">
+              <span>{c.finalCta.contactLinkLabel}</span>
+              <Icon name="arrow" />
+            </a>
+            <a href={phoneUrl()} class="link city-final__phone">
+              <Icon name="phone" />
+              <span>{t.orCall}</span>
+              <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Shared editorial tokens & bands ── */
+  .city-band {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .city-band--tinted {
+    background: var(--paper-2);
+  }
+  .city-title {
+    font-size: clamp(1.65rem, 1.15rem + 1.65vw, 2.55rem);
+    line-height: 1.24;
+  }
+  :global([lang='fa']) .city-title {
+    font-size: clamp(1.55rem, 1.1rem + 1.35vw, 2.3rem);
+    line-height: 1.5;
+  }
+  .city-head {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 44rem;
+    margin-bottom: var(--stack-lg);
+  }
+  .city-split-head {
+    display: grid;
+    gap: 1.5rem var(--col-gap);
+    align-items: start;
+    margin-bottom: var(--stack-lg);
+  }
+  .city-split-head__lead {
+    display: grid;
+    gap: 0.85rem;
+  }
+  @media (min-width: 960px) {
+    .city-split-head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .city-split-head__lead {
+      grid-column: 1 / span 5;
+    }
+    .city-split-head > .city-prose {
+      grid-column: 6 / -1;
+    }
+  }
+  .city-prose {
+    display: grid;
+    gap: 1.05rem;
+    color: var(--ink-2);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    max-width: 42rem;
+  }
+  .city-prose--accent {
+    padding-inline-start: clamp(1.1rem, 0.85rem + 0.8vw, 1.75rem);
+    border-inline-start: 2px solid color-mix(in srgb, var(--green) 42%, transparent);
+  }
+  .city-card-paragraphs {
+    display: grid;
+    gap: 0.7rem;
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+
+  /* ── Studio image frames (preserve exact natural aspect ratios) ── */
+  .city-frame {
+    overflow: hidden;
+    border-radius: calc(var(--card-radius) + 4px);
+    border: 1px solid var(--card-border);
+    background: var(--paper-2);
+    box-shadow: 0 20px 50px -28px rgb(22 23 22 / 22%);
+  }
+  .city-frame--portrait {
+    aspect-ratio: 818 / 1024;
+  }
+  .city-frame--square {
+    aspect-ratio: 1 / 1;
+  }
+  .city-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── 01 Hero ── */
+  .city-hero {
+    padding-block: clamp(1.6rem, 1rem + 2.4vw, 3.25rem) clamp(3.25rem, 2.2rem + 3vw, 5.25rem);
+    background: var(--paper);
+  }
+  .city-hero__grid {
+    display: grid;
+    gap: clamp(2rem, 1.4rem + 2.2vw, 3.75rem);
+    margin-top: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+    align-items: center;
+  }
+  .city-hero__content {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .city-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--green-tint);
+    border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+    color: var(--green-deep);
+    font-size: var(--fs-micro);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  :global([lang='fa']) .city-eyebrow {
+    letter-spacing: 0;
+  }
+  .city-eyebrow__dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .city-hero__title {
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3.45rem);
+    line-height: 1.14;
+    max-width: 22ch;
+  }
+  :global([lang='fa']) .city-hero__title {
+    font-size: clamp(1.85rem, 1.2rem + 2.05vw, 3rem);
+    line-height: 1.44;
+    max-width: 26ch;
+  }
+  .city-hero__subtitle {
+    font-size: clamp(1.1rem, 0.96rem + 0.48vw, 1.38rem);
+    line-height: 1.5;
+    color: var(--green-deep);
+    font-weight: 500;
+    max-width: 36rem;
+  }
+  :global([lang='fa']) .city-hero__subtitle {
+    line-height: 1.75;
+  }
+  .city-hero__copy {
+    display: grid;
+    gap: 0.85rem;
+    color: var(--ink-2);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    max-width: 39rem;
+  }
+  .city-hero__actions {
+    margin-top: 0.45rem;
+  }
+  .city-hero__actions :global(.btn) {
+    white-space: normal;
+    text-align: center;
+    padding-block: 0.78rem;
+  }
+  .city-hero__media {
+    margin: 0;
+    width: 100%;
+    max-width: 31rem;
+    justify-self: center;
+  }
+  @media (min-width: 960px) {
+    .city-hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .city-hero__content {
+      grid-column: 1 / span 7;
+    }
+    .city-hero__media {
+      grid-column: 8 / -1;
+      max-width: none;
+      justify-self: stretch;
+    }
+  }
+
+  /* ── 02 & 03 Alternating Editorial Splits ── */
+  .city-editorial {
+    display: grid;
+    gap: clamp(2rem, 1.3rem + 2.2vw, 4rem);
+    align-items: center;
+  }
+  .city-editorial__media {
+    margin: 0;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+  }
+  .city-editorial__body {
+    display: grid;
+    gap: 1.2rem;
+    align-content: start;
+  }
+  @media (min-width: 960px) {
+    .city-editorial {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .city-editorial__media {
+      grid-column: 1 / span 5;
+      max-width: none;
+      justify-self: stretch;
+    }
+    .city-editorial__body {
+      grid-column: 6 / -1;
+    }
+    .city-editorial--reverse .city-editorial__body {
+      grid-column: 1 / span 6;
+    }
+    .city-editorial--reverse .city-editorial__media {
+      grid-column: 7 / -1;
+    }
+  }
+
+  /* Search query motif chips (Section 02) */
+  .city-searches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block: 0.25rem;
+  }
+  .city-search-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--card-border-strong);
+    box-shadow: 0 4px 12px -6px rgb(22 23 22 / 12%);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .city-search-chip__icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ── 04 Services Grid ── */
+  .city-services-grid {
+    display: grid;
+    gap: clamp(1.15rem, 0.9rem + 0.95vw, 1.65rem);
+    align-items: stretch;
+  }
+  @media (min-width: 720px) {
+    .city-services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1080px) {
+    .city-services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .city-service-card__link {
+    gap: 0.9rem;
+  }
+  .city-service-card .d-service-card__desc {
+    margin: 0;
+  }
+
+  /* ── 05 Industries Grid ── */
+  .city-industries-grid {
+    display: grid;
+    gap: clamp(1.4rem, 1rem + 1.4vw, 2.5rem);
+  }
+  @media (min-width: 760px) {
+    .city-industries-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .city-industry {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    padding: clamp(1.5rem, 1.15rem + 1vw, 2.2rem);
+    border-radius: var(--card-radius);
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    border: 1px solid var(--card-border);
+    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .city-industry:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--green) 28%, var(--card-border));
+    box-shadow: var(--card-shadow);
+  }
+  .city-industry__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .city-industry__index {
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    color: var(--green-deep);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .city-industry__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .city-industry__dot--crimson {
+    background: var(--crimson);
+  }
+  .city-industry__title {
+    font-size: clamp(1.18rem, 1.04rem + 0.45vw, 1.42rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  :global([lang='fa']) .city-industry__title {
+    line-height: 1.55;
+  }
+
+  /* ── 06 London Areas Geographic Grid ── */
+  .city-areas-grid {
+    display: grid;
+    gap: clamp(1rem, 0.85rem + 0.8vw, 1.45rem);
+  }
+  @media (min-width: 680px) {
+    .city-areas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1020px) {
+    .city-areas-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .city-area-card {
+      grid-column: span 2;
+    }
+    .city-area-card--wide {
+      grid-column: span 3;
+    }
+  }
+  .city-area-card {
+    gap: 1rem;
+    align-content: start;
+  }
+  .city-area-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .city-area-card__pin {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px var(--green-tint);
+    flex-shrink: 0;
+  }
+  .city-area-card__title {
+    font-size: clamp(1.08rem, 0.98rem + 0.35vw, 1.25rem);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .city-boroughs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .city-borough-tag {
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    background: var(--paper-2);
+    border: 1px solid var(--card-border);
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .city-remote-note {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+    padding: clamp(1.15rem, 0.95rem + 0.7vw, 1.65rem) clamp(1.25rem, 1rem + 0.9vw, 1.85rem);
+    border-radius: var(--card-radius);
+    background: var(--paper);
+    border: 1px solid var(--card-border);
+    border-inline-start: 3px solid var(--green);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    line-height: 1.8;
+  }
+
+  /* ── 07 Portfolio Grid ── */
+  .city-work-grid {
+    display: grid;
+    gap: clamp(1.4rem, 1rem + 1.4vw, 2.25rem);
+  }
+  @media (min-width: 760px) {
+    .city-work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .city-work-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(0.8rem, 0.55rem + 0.6vw, 1.25rem);
+    border-radius: var(--card-radius);
+    background: var(--paper-2);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 24px rgb(29 31 34 / 4%);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .city-work-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--green) 26%, var(--card-border));
+    box-shadow: 0 14px 36px rgb(29 31 34 / 8%);
+  }
+  .city-work-card__pane {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: calc(var(--card-radius) - 4px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .city-work-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: clamp(1.15rem, 0.85rem + 0.8vw, 1.65rem) clamp(0.3rem, 0.6vw, 0.85rem) 0.45rem;
+  }
+  .city-work-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--fs-micro);
+    color: var(--ink-3);
+  }
+  .city-work-card__title {
+    font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .city-work-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .city-work-card__link:focus-visible {
+    outline: none;
+  }
+  .city-work-card:has(.city-work-card__link:focus-visible) {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+  }
+  .city-work-card:hover .city-work-card__title a {
+    color: var(--green-deep);
+  }
+  .city-work-card__desc {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .city-work-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--green-deep);
+  }
+  .city-work-card__arrow {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    background: var(--green-tint);
+    color: var(--green);
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .city-work-card:hover .city-work-card__arrow {
+    background: var(--green);
+    color: #fff;
+  }
+  .city-portfolio-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+  .city-disclaimer {
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+    max-width: 40rem;
+    line-height: 1.75;
+  }
+
+  /* ── 08 Pricing Grid ── */
+  .city-pricing-grid {
+    display: grid;
+    gap: clamp(1.1rem, 0.85rem + 0.9vw, 1.5rem);
+    align-items: stretch;
+  }
+  @media (min-width: 680px) {
+    .city-pricing-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1120px) {
+    .city-pricing-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .city-price-card .d-price-card__head {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+  }
+  .city-price-card__title {
+    font-size: clamp(1.02rem, 0.95rem + 0.25vw, 1.15rem);
+    line-height: 1.55;
+  }
+  .city-price-card__link {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--green-deep);
+    padding-block: 0.4rem;
+  }
+  .city-pricing-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+  .city-pricing-notes {
+    display: grid;
+    gap: 0.45rem;
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    max-width: 42rem;
+    line-height: 1.8;
+  }
+
+  /* ── 09 Process Timeline + Sticky Flatlay ── */
+  .city-process {
+    display: grid;
+    gap: clamp(2.25rem, 1.5rem + 2vw, 4rem);
+    align-items: start;
+  }
+  .city-process__aside {
+    display: grid;
+    gap: 1rem;
+  }
+  .city-process__media {
+    margin: 0.65rem 0 0;
+    width: 100%;
+    max-width: 28rem;
+  }
+  @media (min-width: 960px) {
+    .city-process {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .city-process__aside {
+      grid-column: 1 / span 5;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+    .city-process__media {
+      max-width: none;
+    }
+    .city-timeline {
+      grid-column: 6 / -1;
+    }
+  }
+  .city-timeline {
+    display: grid;
+    gap: 0;
+  }
+  .city-timeline__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-bottom: clamp(1.6rem, 1.2rem + 1vw, 2.25rem);
+  }
+  .city-timeline__item:last-child {
+    padding-bottom: 0;
+  }
+  .city-timeline__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 2.75rem;
+    bottom: 0;
+    inset-inline-start: 1.25rem;
+    width: 1px;
+    background: var(--line);
+  }
+  .city-timeline__marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 50%;
+    background: var(--green-tint);
+    border: 1px solid color-mix(in srgb, var(--green) 26%, transparent);
+    color: var(--green-deep);
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .city-timeline__content {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.25rem;
+  }
+  .city-timeline__title {
+    font-size: clamp(1.12rem, 1rem + 0.35vw, 1.32rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  :global([lang='fa']) .city-timeline__title {
+    line-height: 1.6;
+  }
+
+  /* ── 10 Why Daricheh Pillars ── */
+  .city-pillars-grid {
+    display: grid;
+    gap: clamp(1.15rem, 0.9rem + 0.9vw, 1.65rem);
+    align-items: stretch;
+  }
+  @media (min-width: 720px) {
+    .city-pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .city-pillar {
+    align-content: start;
+    gap: 0.85rem;
+  }
+
+  /* ── 11 FAQ Wrapper ── */
+  .city-faq-wrap {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .city-faq-wrap--tinted {
+    background: var(--paper-2);
+  }
+
+  /* ── 12 Final CTA ── */
+  .city-final {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .city-final__card {
+    display: grid;
+    gap: 1.85rem;
+    padding: clamp(1.85rem, 1.3rem + 2vw, 3.5rem);
+  }
+  .city-final__copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .city-final__title {
+    font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.7rem);
+  }
+  :global([lang='fa']) .city-final__title {
+    line-height: 1.5;
+  }
+  .city-final__actions {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1.15rem;
+    justify-items: start;
+  }
+  .city-final__actions :global(.btn) {
+    white-space: normal;
+    text-align: center;
+    padding-block: 0.78rem;
+  }
+  .city-final__sublinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+  .city-final__sublink {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    min-height: 2.5rem;
+  }
+  .city-final__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    font-size: var(--fs-small);
+  }
+</style>
