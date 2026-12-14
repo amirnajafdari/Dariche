@@ -25,7 +25,14 @@ const t = useTranslations(lang);
 const isFa = lang === 'fa';
 const c = city.content[lang];
 const heroImg = city.heroImage[lang];
+if (!c || !heroImg) {
+  throw new Error(`Missing "${lang}" content or hero image for city "${city.slug}"`);
+}
+const alternates = Object.fromEntries(
+  city.availableLangs.map((l) => [l, href(l, city.slug)]),
+) as Partial<Record<Lang, string>>;
 const webDesignSvc = getService('web-design');
+const areaGroupCount = c.areasSection.groups.length;
 
 const crumbs = [
   ...(webDesignSvc ? [{ name: webDesignSvc.name[lang], path: href(lang, webDesignSvc.slug) }] : []),
@@ -43,6 +50,7 @@ const pricingDetailsLabel = isFa ? 'جزئیات پکیج' : 'See details';
 <BaseLayout
   lang={lang}
   path={city.slug}
+  alternates={alternates}
   title={c.seo.title}
   description={c.seo.description}
   breadcrumbs={crumbs}
@@ -277,9 +285,9 @@ const pricingDetailsLabel = isFa ? 'جزئیات پکیج' : 'See details';
         </div>
       </div>
 
-      <div class="city-areas-grid">
+      <div class:list={['city-areas-grid', areaGroupCount === 4 ? 'city-areas-grid--4' : 'city-areas-grid--5']}>
         {c.areasSection.groups.map((group, idx) => (
-          <article class:list={['d-card d-info-card city-area-card', idx >= 3 ? 'city-area-card--wide' : '']} data-reveal style={`--delay:${idx * 0.04}s`}>
+          <article class:list={['d-card d-info-card city-area-card', areaGroupCount === 5 && idx >= 3 ? 'city-area-card--wide' : '']} data-reveal style={`--delay:${idx * 0.04}s`}>
             <div class="city-area-card__head">
               <span class="city-area-card__pin" aria-hidden="true"></span>
               <h3 class="city-area-card__title">{group.region}</h3>
@@ -884,14 +892,17 @@ const pricingDetailsLabel = isFa ? 'جزئیات پکیج' : 'See details';
     }
   }
   @media (min-width: 1020px) {
-    .city-areas-grid {
+    .city-areas-grid--5 {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .city-area-card {
+    .city-areas-grid--5 .city-area-card {
       grid-column: span 2;
     }
-    .city-area-card--wide {
+    .city-areas-grid--5 .city-area-card--wide {
       grid-column: span 3;
+    }
+    .city-areas-grid--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .city-area-card {

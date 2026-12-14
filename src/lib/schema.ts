@@ -156,6 +156,9 @@ export const landingServiceSchema = (page: LandingPageData, lang: Lang) => {
 
 export const cityServiceSchema = (city: CityLandingPageData, lang: Lang) => {
   const c = city.content[lang];
+  if (!c) {
+    throw new Error(`Missing "${lang}" content for city schema "${city.slug}"`);
+  }
   const offers: object[] = [];
 
   for (const id of city.schemaOffers.oneOffIds) {

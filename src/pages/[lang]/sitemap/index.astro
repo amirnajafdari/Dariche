@@ -9,7 +9,7 @@ import { caseStudies } from '@/data/caseStudies';
 import { postsFor } from '@/data/blog';
 import { oneOffServices, monthlyPackages } from '@/data/pricing';
 import { landingPages } from '@/data/landingPages';
-import { cityLandingPages, cityLandingTitle } from '@/data/cityLandingPages';
+import { cityLandingPagesFor, cityLandingTitle } from '@/data/cityLandingPages';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 
@@ -52,7 +52,7 @@ const groups: { title: string; links: Link[] }[] = [
     title: fa ? 'صفحات تخصصی خدمات و شهرها' : 'Specialist & location guides',
     links: [
       ...landingPages.map((lp) => ({ label: lp.content[lang].breadcrumbLabel, href: href(lang, lp.slug) })),
-      ...cityLandingPages.map((c) => ({ label: cityLandingTitle(c, lang), href: href(lang, c.slug) })),
+      ...cityLandingPagesFor(lang).map((c) => ({ label: cityLandingTitle(c, lang), href: href(lang, c.slug) })),
     ],
   },
   {

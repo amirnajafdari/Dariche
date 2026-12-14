@@ -1,6 +1,7 @@
 import type { Lang, Localized } from '@/i18n';
 import type { QA } from './services';
 import type { MonthlyPackageId, OneOffServiceId } from './pricing';
+import { ukCityLandingPagesFa } from './cityLandingPagesUk7';
 
 export interface CityImageAsset {
   src: string;
@@ -142,8 +143,10 @@ export interface CityLandingPageData {
   cityNameEn: string;
   cityNameFa: string;
   serviceTypeEn: string;
-  /** Language-specific hero artwork (falls back cleanly when shared across languages). */
-  heroImage: Localized<CityImageAsset>;
+  /** Languages that actually exist for this city page. Never emit hreflang for missing languages. */
+  availableLangs: Lang[];
+  /** Language-specific hero artwork (only required for availableLangs). */
+  heroImage: Partial<Record<Lang, CityImageAsset>>;
   /** Editorial section artwork distributed across key bands. */
   images: {
     whyCity: CityImageAsset;
@@ -155,21 +158,21 @@ export interface CityLandingPageData {
     oneOffIds: OneOffServiceId[];
     monthlyIds: MonthlyPackageId[];
   };
-  content: Localized<CityLandingContent>;
+  content: Partial<Record<Lang, CityLandingContent>>;
 }
 
 /**
- * Bilingual UK city SEO landing pages.
+ * Bilingual and Persian-first UK city SEO landing pages.
  * Each city added here must have genuinely unique local content and imagery —
  * never duplicate copy by swapping only the city name.
  */
-export const cityLandingPages: CityLandingPageData[] = [
-  {
-    id: 'CITY001',
-    slug: 'web-design-london',
-    cityNameEn: 'London',
-    cityNameFa: 'لندن',
-    serviceTypeEn: 'Website Design in London',
+const londonLandingPage: CityLandingPageData = {
+  id: 'CITY001',
+  slug: 'web-design-london',
+  cityNameEn: 'London',
+  cityNameFa: 'لندن',
+  serviceTypeEn: 'Website Design in London',
+  availableLangs: ['fa', 'en'],
     heroImage: {
       fa: {
         src: '/images/cities/london/london-hero-fa.webp',
@@ -930,8 +933,12 @@ export const cityLandingPages: CityLandingPageData[] = [
         },
       },
     },
-  },
-];
+};
+
+export const cityLandingPages: CityLandingPageData[] = [londonLandingPage, ...ukCityLandingPagesFa];
+
+export const cityLandingPagesFor = (lang: Lang): CityLandingPageData[] =>
+  cityLandingPages.filter((c) => c.availableLangs.includes(lang) && Boolean(c.content[lang]));
 
 export const getCityLandingPage = (slug: string): CityLandingPageData => {
   const found = cityLandingPages.find((c) => c.slug === slug);
@@ -942,4 +949,4 @@ export const getCityLandingPage = (slug: string): CityLandingPageData => {
 };
 
 export const cityLandingTitle = (city: CityLandingPageData, lang: Lang) =>
-  city.content[lang].breadcrumbLabel;
+  city.content[lang]?.breadcrumbLabel ?? city.cityNameEn;

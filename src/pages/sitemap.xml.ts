@@ -20,7 +20,9 @@ export const GET: APIRoute = () => {
     both('services'),
     ...services.map((s) => both(s.slug)),
     ...landingPages.map((lp) => both(lp.slug)),
-    ...cityLandingPages.map((c) => both(c.slug)),
+    ...cityLandingPages.map((c) =>
+      Object.fromEntries(c.availableLangs.map((l) => [l, href(l, c.slug)])) as Entry,
+    ),
     ...locationPages.map((l) => both(`${l.service}/${l.city}`)),
     both('work'),
     // sample case studies are noindex — keep them out until they are real
