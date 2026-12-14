@@ -1,25 +1,14 @@
 import type { Localized } from '@/i18n';
 import type { ServiceSlug } from './services';
-import { formatGbp, getMonthlyPackage, getOneOffService } from './pricing';
-
-const websitePrice = formatGbp(getOneOffService('website').price);
-const shopPrice = formatGbp(getOneOffService('online-shop').price);
-const setupPrice = formatGbp(getOneOffService('marketplace').price);
-const ruzanPrice = formatGbp(getMonthlyPackage('ruzan').price);
-const jaamPrice = formatGbp(getMonthlyPackage('jaam-khane').price);
-const ersiPrice = formatGbp(getMonthlyPackage('ersi').price);
 
 /**
- * SEO metadata for fixed pages. Service pages keep theirs in services.ts, posts in blog.ts.
+ * SEO metadata for fixed pages. Service pages keep theirs in services.ts,
+ * blog posts in blogArticles*.ts, and SEO landing pages in landingPages.ts.
  *
  * FINGLISH STRATEGY
  * Finglish (Persian written in Latin letters) is a search behaviour, not a site language.
- * There is no /finglish/ version and no Finglish hreflang. Instead, phrases are recorded here
- * and in blog posts (`seo.searchPhrases`) so they can be used deliberately in:
- *   - meta keywords and planning (rendered by Seo.astro)
- *   - FAQ answers and article copy where they read naturally
- *   - future landing pages (see locations.ts)
- * Never keyword-stuff them into visible copy.
+ * There is no /finglish/ version and no Finglish hreflang. Phrases are kept here for
+ * editorial planning and natural FAQ/article usage (not emitted as <meta name="keywords">).
  */
 export const finglishPhrases: Partial<Record<ServiceSlug | 'home', string[]>> = {
   home: ['tarahi site', 'tarahi site dar UK', 'tarahi site irani', 'web designer irani uk'],
@@ -31,52 +20,77 @@ export const finglishPhrases: Partial<Record<ServiceSlug | 'home', string[]>> = 
   'website-support': ['poshtibani site', 'negahdari website'],
 };
 
-export type PageKey = 'home' | 'work' | 'pricing' | 'about' | 'blog' | 'contact';
+export type PageKey = 'home' | 'services' | 'work' | 'pricing' | 'about' | 'blog' | 'contact';
 
 export const pageSeo: Record<PageKey, { title: Localized; description: Localized }> = {
   home: {
     title: {
-      fa: 'دریچه | طراحی سایت و سئو برای بیزینس‌های ایرانی در بریتانیا',
-      en: 'Daricheh | Web Design & SEO for Iranian-Owned Businesses in the UK',
+      fa: 'طراحی سایت و سئو برای بیزینس‌های ایرانی در انگلیس | دریچه',
+      en: 'Web Design & SEO for UK Small Businesses | Daricheh',
     },
     description: {
-      fa: 'استودیوی طراحی سایت و سئو برای بیزینس‌های ایرانی در بریتانیا. سایت‌های دو زبانه، سریع و حرفه‌ای که هم دیده می‌شن، هم مشتری میارن.',
-      en: 'A small web design and SEO studio for Iranian-owned businesses across the UK. Fast, bilingual websites that get found and bring in customers.',
+      fa: 'دریچه، استودیوی طراحی سایت و سئو برای کسب‌وکارهای ایرانی در بریتانیا. طراحی سایت حرفه‌ای از £399، فروشگاه اینترنتی، سئو و پشتیبانی با ارتباط مستقیم به فارسی.',
+      en: 'Daricheh creates professional websites and provides SEO services for UK businesses. Website design from £399, ecommerce development and ongoing support.',
+    },
+  },
+  services: {
+    title: {
+      fa: 'خدمات طراحی سایت، سئو و دیجیتال مارکتینگ در انگلیس | دریچه',
+      en: 'Web Design, SEO & Digital Services UK | Daricheh',
+    },
+    description: {
+      fa: 'از طراحی سایت و فروشگاه اینترنتی تا سئو، گوگل مپ، بازطراحی و پشتیبانی سایت. خدمات دیجیتال دریچه برای بیزینس‌های ایرانی در سراسر بریتانیا.',
+      en: 'Explore web design, ecommerce development, SEO, local SEO, website redesign and ongoing support from Daricheh, a creative digital studio serving UK businesses.',
     },
   },
   work: {
-    title: { fa: 'نمونه‌کارها | دریچه', en: 'Work | Daricheh' },
+    title: {
+      fa: 'نمونه‌کارهای طراحی سایت در انگلیس | پروژه‌های واقعی دریچه',
+      en: 'Web Design Portfolio & Real UK Projects | Daricheh',
+    },
     description: {
-      fa: 'چند تا از پروژه‌های طراحی سایت و سئوی دریچه برای بیزینس‌های ایرانی در بریتانیا.',
-      en: 'Selected web design and SEO projects by Daricheh for Iranian-owned businesses in the UK.',
+      fa: 'نمونه‌کارهای واقعی طراحی سایت دریچه رو ببین؛ از سالن زیبایی و آرایشگاه تا کافه، کیک‌پزی و خدمات مهندسی. طراحی سایت متناسب با هر بیزینس.',
+      en: "Explore Daricheh's website design portfolio, featuring real UK businesses across beauty, hospitality, engineering and retail. See our recent website projects.",
     },
   },
   pricing: {
-    title: { fa: 'تعرفه طراحی سایت، فروشگاه اینترنتی و پکیج‌های ماهانه سئو | دریچه', en: 'Web Design, Online Shop & Monthly SEO Pricing | Daricheh' },
+    title: {
+      fa: 'قیمت طراحی سایت در انگلیس از £399 | تعرفه‌های دریچه',
+      en: 'Website Design Prices UK from £399 | Daricheh',
+    },
     description: {
-      fa: `تعرفه شفاف خدمات یک‌باره طراحی سایت (${websitePrice})، فروشگاه اینترنتی (${shopPrice}) و راه‌اندازی فروشگاه (از ${setupPrice})، به همراه پکیج‌های ماهانه روزن (${ruzanPrice})، جامخانه (${jaamPrice}) و ارسی (${ersiPrice}) در ماه.`,
-      en: `Transparent one-off pricing for Website Design / Redesign (${websitePrice}), Online Shop (${shopPrice}) and Online Shop Setup (from ${setupPrice}), plus monthly packages Ruzan (${ruzanPrice}/month), Jaam Khane (${jaamPrice}/month) and Ersi (${ersiPrice}/month).`,
+      fa: 'قیمت طراحی سایت از £399، فروشگاه اینترنتی از £699 و پکیج‌های ماهانه سئو و پشتیبانی از £49. تعرفه‌های شفاف دریچه برای بیزینس‌های ایرانی در انگلیس.',
+      en: 'Explore transparent website design prices from £399, ecommerce websites from £699 and monthly SEO and website support packages starting at £49.',
     },
   },
   about: {
-    title: { fa: 'درباره دریچه | دو دوست، دو طراح', en: 'About Daricheh | Two friends, two designers' },
+    title: {
+      fa: 'درباره دریچه | استودیوی طراحی سایت ایرانی در بریتانیا',
+      en: 'About Daricheh | Independent UK Web Design Studio',
+    },
     description: {
-      fa: 'دریچه از همکاری دو دوست شروع شد؛ دو طراح که در بریتانیا درس خوندن و برای بیزینس‌های ایرانی سایت می‌سازن.',
-      en: 'Daricheh began as a collaboration between two friends — two UK-educated designers building websites for Iranian-owned businesses.',
+      fa: 'با امیر و علیرضا، بنیان‌گذارهای دریچه آشنا شو. دو طراح ساکن بریتانیا که به کسب‌وکارهای ایرانی کمک می‌کنن سایت حرفه‌ای و حضور دیجیتال قوی‌تری داشته باشن.',
+      en: 'Meet Amir and Alireza, the designers behind Daricheh. Discover our approach to creating thoughtful, modern websites and digital experiences for UK businesses.',
     },
   },
   blog: {
-    title: { fa: 'مقالات طراحی سایت، سئو و بیزینس آنلاین | دریچه', en: 'Journal: Web Design, SEO & Online Business | Daricheh' },
+    title: {
+      fa: 'مقالات طراحی سایت، سئو و بازاریابی در انگلیس | دریچه',
+      en: 'Web Design, SEO & Small Business Blog UK | Daricheh',
+    },
     description: {
-      fa: 'نوشته‌های کوتاه و کاربردی درباره طراحی سایت، سئو، Google Maps و بیزینس آنلاین در بریتانیا.',
-      en: 'Short, practical notes on web design, SEO, Google Maps and running a business online in the UK.',
+      fa: 'مقالات کاربردی درباره طراحی سایت، سئو، گوگل مپ، تبلیغات و رشد بیزینس در بریتانیا. راهنماهای فارسی برای صاحبان کسب‌وکارهای ایرانی در انگلیس.',
+      en: 'Explore practical articles on website design, SEO, Google Maps, online marketing and growing a small business in the UK. Insights and guides from Daricheh.',
     },
   },
   contact: {
-    title: { fa: 'تماس با دریچه | بیا حرف بزنیم', en: "Contact Daricheh | Let's talk" },
+    title: {
+      fa: 'تماس با دریچه | مشاوره طراحی سایت و سئو در انگلیس',
+      en: 'Contact Daricheh | UK Web Design & SEO Enquiries',
+    },
     description: {
-      fa: 'از طریق واتساپ، تلفن یا فرم تماس با دریچه در ارتباط باش. خیلی زود جواب می‌دیم.',
-      en: 'Get in touch with Daricheh by WhatsApp, phone or the contact form. We reply quickly.',
+      fa: 'برای طراحی سایت، سئو، فروشگاه اینترنتی یا پشتیبانی بیزینست با دریچه صحبت کن. ارتباط مستقیم به فارسی از طریق واتساپ، تلفن یا فرم تماس.',
+      en: 'Need a new website, ecommerce store, SEO or ongoing support? Contact Daricheh through WhatsApp, phone or our enquiry form to discuss your UK business.',
     },
   },
 };

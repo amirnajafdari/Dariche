@@ -5,7 +5,6 @@ import PortfolioShowcase from '@/components/home/PortfolioShowcase.astro';
 import HomeIntro from '@/components/home/HomeIntro.astro';
 import HomeFounders from '@/components/home/HomeFounders.astro';
 import HomeServices from '@/components/home/HomeServices.astro';
-import PortfolioMarquee from '@/components/home/PortfolioMarquee.astro';
 import HomePricing from '@/components/home/HomePricing.astro';
 import HomeFaq from '@/components/home/HomeFaq.astro';
 import HomeContact from '@/components/home/HomeContact.astro';
@@ -29,12 +28,11 @@ const studio = {
   keywords={finglishPhrases.home}
   schema={[studio, pricingCatalogSchema('fa'), faqSchema(persianHomeFaqs)]}
 >
-  <PersianHero />
+  <PersianHero workHref="#selected-work" />
   <PortfolioShowcase />
   <HomeIntro lang="fa" />
   <HomeFounders lang="fa" />
   <HomeServices lang="fa" />
-  <PortfolioMarquee lang="fa" />
   <HomePricing lang="fa" useCallbackAnchor />
   <HomeFaq lang="fa" />
   <HomeContact lang="fa" usePersianHomeContact />

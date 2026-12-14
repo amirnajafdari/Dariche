@@ -7,7 +7,7 @@ import type { Lang, Localized } from '@/i18n';
 export const site = {
   name: { fa: 'دریچه', en: 'Daricheh' } satisfies Localized,
   legalName: 'Daricheh', // PLACEHOLDER — registered company name, e.g. "Daricheh Studio Ltd"
-  url: 'https://daricheh.co.uk',
+  url: 'https://www.daricheh.co.uk',
   description: {
     fa: 'طراحی سایت، سئو و رشد آنلاین برای بیزینس‌های ایرانی در بریتانیا.',
     en: 'Web design, SEO and online growth for Iranian-owned businesses across the UK.',

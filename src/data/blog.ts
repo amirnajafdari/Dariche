@@ -4,6 +4,7 @@ import type { QA, ServiceSlug } from './services';
 import { publishedEnglishPosts } from './blogArticlesEn';
 import { publishedPersianPosts } from './blogArticlesFa';
 import { articles004To006 } from './blogArticles004To006';
+import { articles007To012 } from './blogArticles007To012';
 
 export type CategoryId =
   | 'web-design'
@@ -185,7 +186,7 @@ const samplePosts: Post[] = [
   },
 ];
 
-export const posts: Post[] = [...articles004To006, ...publishedPersianPosts, ...publishedEnglishPosts, ...samplePosts];
+export const posts: Post[] = [...articles007To012, ...articles004To006, ...publishedPersianPosts, ...publishedEnglishPosts, ...samplePosts];
 
 export const postsFor = (lang: Lang) =>
   posts.filter((p) => p.lang === lang).sort((a, b) => b.date.localeCompare(a.date));

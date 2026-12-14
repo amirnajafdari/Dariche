@@ -44,16 +44,19 @@ export const services: Service[] = [
     },
     seo: {
       title: {
-        fa: 'طراحی سایت برای بیزینس‌های ایرانی در بریتانیا | دریچه',
-        en: 'Web Design for Iranian-Owned Businesses in the UK | Daricheh',
+        fa: 'طراحی سایت در انگلیس از £399 | ویژه بیزینس‌های ایرانی',
+        en: 'Affordable Website Design UK from £399 | Daricheh',
       },
       description: {
-        fa: 'طراحی سایت حرفه‌ای، سریع و دو زبانه برای بیزینس‌های ایرانی در بریتانیا. ساختار، متن و سئوی پایه، همه از روز اول.',
-        en: 'Fast, professional, bilingual websites for Iranian-owned businesses in the UK. Structure, copy and SEO foundations from day one.',
+        fa: 'طراحی سایت حرفه‌ای در بریتانیا از £399 با طراحی واکنش‌گرا، ساختار مناسب سئو و تجربه کاربری ساده. برای بیزینس‌های ایرانی که مشتری انگلیسی‌زبان دارن.',
+        en: 'Professional website design for UK small businesses from £399. Modern, mobile-friendly websites with clear navigation, thoughtful design and SEO foundations.',
       },
     },
     hero: {
-      title: { fa: ['سایتی که فقط', '*قشنگ* نیست.'], en: ["A website that's", 'more than *pretty*.'] },
+      title: {
+        fa: ['طراحی سایت در انگلیس؛ حرفه‌ای، ساده و از £399'],
+        en: ['Professional *Website Design in the UK* from £399'],
+      },
       lead: {
         fa: 'طراحی‌ای که با بیزینست جور باشه، سریع باز بشه و آدم‌ها رو به تماس، رزرو یا خرید برسونه.',
         en: 'Design that fits your business, loads fast and moves people towards a call, a booking or a sale.',
@@ -137,14 +140,20 @@ export const services: Service[] = [
       en: "We help customers find you when they're already looking.",
     },
     seo: {
-      title: { fa: 'سئو برای بیزینس‌های ایرانی در بریتانیا | دریچه', en: 'SEO for Iranian-Owned Businesses in the UK | Daricheh' },
+      title: {
+        fa: 'خدمات سئو سایت در انگلیس | سئو برای کسب‌وکارهای ایرانی',
+        en: 'SEO Services for UK Small Businesses | Daricheh',
+      },
       description: {
-        fa: 'سئوی فنی، محتوا و کلمات کلیدی فارسی و انگلیسی برای بیزینس‌های ایرانی در بریتانیا. بدون قول‌های عجیب، با گزارش قابل‌فهم.',
-        en: 'Technical SEO, content and Persian/English keyword research for Iranian-owned UK businesses. No silly promises, clear reporting.',
+        fa: 'خدمات سئو سایت در بریتانیا شامل بهینه‌سازی صفحات، تحقیق کلمات کلیدی، تولید محتوا و بهبود ساختار سایت. مناسب بیزینس‌های ایرانی فعال در بازار انگلیس.',
+        en: "Improve your website's search visibility with SEO services from Daricheh. On-page optimisation, keyword research, content planning and technical improvements.",
       },
     },
     hero: {
-      title: { fa: ['مشتری دنبالت می‌گرده.', 'بذار *پیدات کنه*.'], en: ['Customers are looking.', 'Let them *find you*.'] },
+      title: {
+        fa: ['سئو سایت در انگلیس برای رشد کسب‌وکارت'],
+        en: ['*SEO Services* for Small Businesses in the UK'],
+      },
       lead: {
         fa: 'سئوی واقعی، بدون جادو و بدون قول «صفحه اول توی یه هفته». کار درست، روی سایت درست، برای جستجوهای درست.',
         en: "Real SEO. No magic and no 'page one in a week'. The right work, on the right site, for the right searches.",
@@ -227,14 +236,20 @@ export const services: Service[] = [
       en: "For businesses that want local customers: Google Maps, local pages and 'near me' searches.",
     },
     seo: {
-      title: { fa: 'سئو محلی و Google Maps برای بیزینس‌های ایرانی | دریچه', en: 'Local SEO & Google Maps for Iranian-Owned Businesses | Daricheh' },
+      title: {
+        fa: 'سئو محلی و گوگل مپ در انگلیس | خدمات Local SEO دریچه',
+        en: 'Local SEO & Google Maps Optimisation UK | Daricheh',
+      },
       description: {
-        fa: 'بهینه‌سازی Google Business Profile، نقشه گوگل و جستجوهای محلی برای رستوران، سالن، کلینیک و بیزینس‌های ایرانی در بریتانیا.',
-        en: 'Google Business Profile, Maps and local search for Iranian-owned restaurants, salons, clinics and local services across the UK.',
+        fa: 'با سئو محلی، بهینه‌سازی Google Business Profile و محتوای هدفمند، به دیده‌شدن بیزینست در جست‌وجوهای محلی بریتانیا کمک کن. خدمات سئو محلی دریچه.',
+        en: 'Help local customers discover your business with Local SEO, Google Business Profile optimisation and location-focused website content across the UK.',
       },
     },
     hero: {
-      title: { fa: ['وقتی سرچ می‌کنن «نزدیک من»،', 'باید *تو* رو ببینن.'], en: ["When they search 'near me',", 'they should see *you*.'] },
+      title: {
+        fa: ['سئو محلی در انگلیس و بهینه‌سازی گوگل مپ'],
+        en: ['*Local SEO Services* and Google Maps Optimisation in the UK'],
+      },
       lead: {
         fa: 'برای رستوران، سالن، کلینیک و هر بیزینسی که مشتری محلی می‌خواد. از Google Business Profile تا نقشه و نظرات مشتری‌ها.',
         en: 'For restaurants, salons, clinics and any business that wants local customers. From your Google Business Profile to Maps and reviews.',
@@ -303,14 +318,20 @@ export const services: Service[] = [
     menuBlurb: { fa: 'فروش آنلاین، ساده و مرتب.', en: 'Selling online, simply.' },
     homeBlurb: { fa: 'فروشگاهی که خرید ازش راحته.', en: "A shop that's easy to buy from." },
     seo: {
-      title: { fa: 'طراحی فروشگاه اینترنتی در بریتانیا | دریچه', en: 'Ecommerce Website Design in the UK | Daricheh' },
+      title: {
+        fa: 'طراحی فروشگاه اینترنتی در انگلیس از £699 | دریچه',
+        en: 'Ecommerce Website Design UK from £699 | Daricheh',
+      },
       description: {
-        fa: 'طراحی فروشگاه اینترنتی برای برندها و بیزینس‌های ایرانی در بریتانیا؛ با پرداخت امن، تنظیم ارسال و سئوی محصول.',
-        en: 'Ecommerce websites for Iranian-owned brands in the UK, with secure payments, shipping set-up and product SEO.',
+        fa: 'طراحی فروشگاه اینترنتی در بریتانیا از £699 با ثبت تا ۵۰ محصول، تجربه خرید ساده و طراحی مناسب موبایل. راه‌اندازی Shopify، Amazon و eBay هم انجام می‌دیم.',
+        en: 'Launch a professional online shop from £699, including up to 50 products. Daricheh also offers Shopify, Amazon and eBay store setup for UK businesses.',
       },
     },
     hero: {
-      title: { fa: ['یه فروشگاه که', 'خرید ازش *راحته*.'], en: ["A shop that's", '*easy* to buy from.'] },
+      title: {
+        fa: ['طراحی فروشگاه اینترنتی در انگلیس از £699'],
+        en: ['*Ecommerce Website Design* in the UK from £699'],
+      },
       lead: {
         fa: 'از چند تا محصول تا یه کاتالوگ کامل. با پرداخت امن، ارسال توی بریتانیا و صفحه محصول‌هایی که واقعاً می‌فروشن.',
         en: 'From a handful of products to a full catalogue. Secure payments, UK shipping and product pages that actually sell.',
@@ -376,14 +397,20 @@ export const services: Service[] = [
     menuBlurb: { fa: 'سایت قدیمی، شروع تازه.', en: 'Old site, fresh start.' },
     homeBlurb: { fa: 'سایت قدیمی، شروع تازه؛ بدون از دست دادن رتبه گوگل.', en: 'A fresh start without losing your Google rankings.' },
     seo: {
-      title: { fa: 'بازطراحی سایت بدون از دست دادن سئو | دریچه', en: 'Website Redesign Without Losing Your SEO | Daricheh' },
+      title: {
+        fa: 'بازطراحی سایت در انگلیس از £399 | طراحی مجدد سایت دریچه',
+        en: 'Website Redesign Services UK from £399 | Daricheh',
+      },
       description: {
-        fa: 'بازطراحی سایت‌های قدیمی برای بیزینس‌های ایرانی در بریتانیا؛ طراحی تازه، سرعت بهتر و حفظ رتبه گوگل با ریدایرکت درست.',
-        en: 'Redesigns for Iranian-owned UK businesses: a fresh design, better speed, and your Google rankings protected with proper redirects.',
+        fa: 'سایت قدیمیت رو با طراحی مدرن، سرعت بهتر و تجربه کاربری مناسب موبایل بازطراحی کن. توجه به ساختار سئو، آدرس صفحات و حفظ ارزش محتوای فعلی سایت.',
+        en: 'Refresh your outdated business website with modern design, improved mobile usability and careful SEO migration planning. Website redesign from £399.',
       },
     },
     hero: {
-      title: { fa: ['بیزینست رشد کرده.', 'سایتت *جا مونده*.'], en: ['Your business has grown.', 'Your website *hasn’t*.'] },
+      title: {
+        fa: ['بازطراحی سایت در انگلیس؛ یه شروع تازه برای بیزینست'],
+        en: ['*Website Redesign Services* for UK Businesses'],
+      },
       lead: {
         fa: 'بازطراحی یعنی شروع تازه، بدون اینکه چیزهای خوب قبلی رو از دست بدی؛ مخصوصاً رتبه گوگل.',
         en: 'A redesign is a fresh start without losing what already works — especially your Google rankings.',
@@ -449,14 +476,20 @@ export const services: Service[] = [
     menuBlurb: { fa: 'آپدیت، امنیت و یه نفر که جواب بده.', en: 'Updates, security and someone who replies.' },
     homeBlurb: { fa: 'آپدیت، امنیت و یه نفر که وقتی پیام می‌دی، جواب بده.', en: 'Updates, security and someone who actually replies.' },
     seo: {
-      title: { fa: 'پشتیبانی و نگهداری سایت | دریچه', en: 'Website Maintenance & Support | Daricheh' },
+      title: {
+        fa: 'پشتیبانی و نگهداری سایت در انگلیس از £49 | دریچه',
+        en: 'Website Maintenance & Support UK from £49 | Daricheh',
+      },
       description: {
-        fa: 'پشتیبانی ماهانه سایت برای بیزینس‌های ایرانی در بریتانیا؛ آپدیت، بکاپ، امنیت، تغییرات کوچیک و جواب سریع.',
-        en: 'Monthly website maintenance for Iranian-owned UK businesses: updates, backups, security, small changes and quick replies.',
+        fa: 'پشتیبانی سایت در بریتانیا شامل به‌روزرسانی، نگهداری، تغییرات سایت و خدمات سئو در پکیج‌های ماهانه. تعرفه‌ها از £49 در ماه، با ارتباط مستقیم به فارسی.',
+        en: "Keep your website updated and maintained with Daricheh's monthly support packages. Website maintenance, small changes and SEO services from £49 per month.",
       },
     },
     hero: {
-      title: { fa: ['سایت با ما،', 'تو به *بیزینست* برس.'], en: ['Leave the website to us.', 'You run the *business*.'] },
+      title: {
+        fa: ['پشتیبانی سایت در انگلیس؛ از نگهداری تا به‌روزرسانی'],
+        en: ['*Website Maintenance and Support* for UK Businesses'],
+      },
       lead: {
         fa: 'آپدیت، بکاپ، امنیت، تغییرات کوچیک، و یه نفر که وقتی پیام می‌دی واقعاً جواب بده.',
         en: 'Updates, backups, security, small changes — and someone who actually replies when you message.',

@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://daricheh.co.uk',
+  site: 'https://www.daricheh.co.uk',
   trailingSlash: 'always',
   build: {
     format: 'directory',

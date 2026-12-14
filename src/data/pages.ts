@@ -7,7 +7,7 @@ import type { Localized } from '@/i18n';
 
 export const home = {
   hero: {
-    title: { fa: ['یه دریچه برای', '*دیده شدن* بیزینست.'], en: ['A window for', 'your business', 'to be *seen*.'] } as Localized<string[]>,
+    title: { fa: ['طراحی سایت و سئو برای کسب‌وکارهای ایرانی در انگلیس'], en: ['*Web Design and SEO* for Small Businesses in the UK'] } as Localized<string[]>,
     lead: {
       fa: 'طراحی سایت، سئو و رشد آنلاین برای بیزینس‌های ایرانی در بریتانیا.',
       en: 'Web design, SEO and online growth for Iranian-owned businesses across the UK.',
@@ -163,9 +163,19 @@ export const process: Localized<{ title: string; text: string }[]> = {
   ],
 };
 
+export const servicesPage = {
+  title: {
+    fa: ['خدمات طراحی سایت و سئو در انگلیس'],
+    en: ['*Web Design and SEO Services* for UK Businesses'],
+  } as Localized<string[]>,
+};
+
 export const about = {
   hero: {
-    title: { fa: ['دو تا دوست.', 'دو تا *طراح*.'], en: ['Two friends.', 'Two *designers*.'] } as Localized<string[]>,
+    title: {
+      fa: ['درباره دریچه؛ استودیوی طراحی سایت در بریتانیا'],
+      en: ['Meet Daricheh, an Independent *UK Web Design Studio*'],
+    } as Localized<string[]>,
     lead: { fa: 'دریچه یه استودیوی کوچیکه؛ عمداً.', en: 'Daricheh is a small studio — on purpose.' } as Localized,
   },
   story: {
@@ -209,7 +219,10 @@ export const about = {
 };
 
 export const workPage = {
-  title: { fa: ['کارهایی که', '*پشتشون* هستیم.'], en: ['Work we', '*stand behind*.'] } as Localized<string[]>,
+  title: {
+    fa: ['نمونه‌کارهای طراحی سایت در انگلیس'],
+    en: ['Our UK *Web Design Portfolio*'],
+  } as Localized<string[]>,
   lead: { fa: 'هر پروژه با یه بیزینس واقعی و یه مشکل واقعی شروع می‌شه.', en: 'Every project starts with a real business and a real problem.' } as Localized,
   labels: {
     challenge: { fa: 'چالش', en: 'The challenge' } as Localized,
@@ -225,7 +238,10 @@ export const workPage = {
 };
 
 export const pricingPage = {
-  title: { fa: ['قیمت‌ها،', '*روشن*.'], en: ['Prices,', 'in *plain sight*.'] } as Localized<string[]>,
+  title: {
+    fa: ['قیمت طراحی سایت در انگلیس؛ تعرفه‌های شفاف دریچه'],
+    en: ['*Website Design Prices* in the UK — Starting at £399'],
+  } as Localized<string[]>,
   lead: {
     fa: 'خدمات یک‌باره برای طراحی سایت و فروشگاه اینترنتی، جدا از پکیج‌های ماهانه سئو، محتوا و پشتیبانی. بدون هزینه پنهان، بدون «تماس بگیرید».',
     en: "Transparent one-off pricing for web design and online shops, kept separate from our optional monthly packages. No hidden costs, no 'call for a quote'.",
@@ -257,13 +273,19 @@ export const pricingPage = {
 };
 
 export const blogPage = {
-  title: { fa: ['نوشته‌هایی درباره', '*سایت*، سئو و بیزینس.'], en: ['Notes on', '*websites*, SEO and business.'] } as Localized<string[]>,
+  title: {
+    fa: ['مقالات طراحی سایت و سئو برای کسب‌وکارها در انگلیس'],
+    en: ['*Web Design and SEO Blog* for UK Small Businesses'],
+  } as Localized<string[]>,
   lead: { fa: 'کوتاه و کاربردی.', en: 'Short and practical. Mostly in Persian, some in English.' } as Localized,
   empty: { fa: 'هنوز چیزی اینجا نیست. به‌زودی.', en: 'Nothing here yet. Soon.' } as Localized,
 };
 
 export const contactPage = {
-  title: { fa: ['بیا', '*حرف بزنیم*.'], en: ["Let's", '*talk*.'] } as Localized<string[]>,
+  title: {
+    fa: ['مشاوره طراحی سایت و سئو در انگلیس؛ بیا حرف بزنیم'],
+    en: ["Let's Talk About Your Website — *UK Web Design Consultation*"],
+  } as Localized<string[]>,
   lead: {
     fa: 'هر جور راحتی: واتساپ، تلفن یا فرم. معمولاً خیلی زود جواب می‌دیم.',
     en: 'Whatever suits you: WhatsApp, phone or the form. We usually reply quickly.',

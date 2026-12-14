@@ -57,6 +57,14 @@ const hasVisual = Astro.slots.has('visual');
     display: grid;
     gap: var(--stack-md);
   }
+  .phero__main :global(h1.display) {
+    font-size: clamp(2rem, 1.25rem + 2.5vw, 3.75rem);
+    line-height: 1.14;
+  }
+  :global([lang='fa']) .phero__main :global(h1.display) {
+    font-size: clamp(1.85rem, 1.15rem + 2.05vw, 3.15rem);
+    line-height: 1.45;
+  }
   .phero__side {
     display: grid;
     gap: 2rem;

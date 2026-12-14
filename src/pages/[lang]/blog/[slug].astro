@@ -134,15 +134,25 @@ const uniqueKeywords = [...new Set(metaKeywords)];
         </section>
       )}
 
-      {post.cta && (
-        <aside class="post__cta">
-          <h2 class="h3">{post.cta.heading}</h2>
-          {post.cta.text.map((line) => <p class="body" set:html={inlineLinks(line)} />)}
-          <PrimaryButton href={post.cta.href ?? href(lang, 'contact')} icon="arrow">
-            {post.cta.button}
-          </PrimaryButton>
-        </aside>
-      )}
+      {post.cta && (() => {
+        const ctaHref = post.cta.href ?? href(lang, 'contact');
+        const isExternalCta = ctaHref.startsWith('http');
+        const isWhatsAppCta = ctaHref.startsWith('https://wa.me/');
+        return (
+          <aside class="post__cta">
+            <h2 class="h3">{post.cta.heading}</h2>
+            {post.cta.text.map((line) => <p class="body" set:html={inlineLinks(line)} />)}
+            <PrimaryButton
+              href={ctaHref}
+              icon={isWhatsAppCta ? 'whatsapp' : 'arrow'}
+              external={isExternalCta}
+              rel={isExternalCta ? 'noopener noreferrer' : undefined}
+            >
+              {post.cta.button}
+            </PrimaryButton>
+          </aside>
+        );
+      })()}
 
       {post.readingLinks && (
         <nav class="post__resources" aria-labelledby="post-reading-title">

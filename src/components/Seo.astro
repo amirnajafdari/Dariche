@@ -23,7 +23,7 @@ interface Props {
   modifiedTime?: string;
   author?: string;
 }
-const { lang, title, description, canonical, alternates, image = site.ogImage, type = 'website', noindex, keywords, schema, publishedTime, modifiedTime, author } = Astro.props;
+const { lang, title, description, canonical, alternates, image = site.ogImage, type = 'website', noindex, schema, publishedTime, modifiedTime, author } = Astro.props;
 
 const abs = (p: string) => new URL(p, site.url).toString();
 const alt = Object.entries(alternates) as [Lang, string][];
@@ -33,7 +33,6 @@ const otherLocales = alt.filter(([l]) => l !== lang).map(([l]) => langMeta[l].og
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={abs(canonical)} />}
-{keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 
 {!noindex && alt.length > 1 && alt.map(([l, p]) => <link rel="alternate" hreflang={langMeta[l].hreflang} href={abs(p)} />)}
 {!noindex && alt.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={abs(xDefault)} />}

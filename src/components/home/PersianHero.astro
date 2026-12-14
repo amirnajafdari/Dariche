@@ -5,6 +5,10 @@ import PrimaryButton from '../PrimaryButton.astro';
 import SecondaryButton from '../SecondaryButton.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 
+interface Props {
+  workHref?: string;
+}
+const { workHref = '#work' } = Astro.props;
 const lang = 'fa';
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -23,7 +27,8 @@ const lang = 'fa';
   </picture>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <Headline lines={['یه دریچه برای', 'دیده شدن بیزینست.']} as="h1" size="display" id="hero-title" class="hero__title" />
+      <p class="eyebrow hero__brand" data-reveal="fade">زبان همدیگرو می‌فهمیم.</p>
+      <Headline lines={['طراحی سایت و سئو برای کسب‌وکارهای ایرانی در انگلیس']} as="h1" size="display" id="hero-title" class="hero__title" />
       <div class="hero__text" data-reveal style="--delay:.25s">
         <p class="lead">طراحی سایت، سئو و خدمات دیجیتال برای بیزینس‌های ایرانی در بریتانیا. از ساخت یه سایت حرفه‌ای تا بهتر دیده شدن توی گوگل، کمک می‌کنیم مشتری‌های بیشتری با بیزینست آشنا بشن.</p>
         <p class="hero__sub"><strong>دو تا طراح، یه استودیوی کوچیک و کلی وسواس روی جزئیات.</strong></p>
@@ -31,7 +36,7 @@ const lang = 'fa';
       <div class="hero__actions" data-reveal style="--delay:.35s" data-hide-wa>
         <div class="btn-row">
           <PrimaryButton href={contactForm} icon="none">بیا حرف بزنیم</PrimaryButton>
-          <SecondaryButton href="#work">کارامون رو ببین</SecondaryButton>
+          <SecondaryButton href={workHref}>کارامون رو ببین</SecondaryButton>
         </div>
         <WhatsAppButton lang={lang} variant="quiet" urlOverride={homeWhatsApp} label={persianHomeContact.whatsapp ? 'یا مستقیم توی واتساپ پیام بده' : 'درخواست تماس ثبت کن'} />
       </div>
@@ -75,9 +80,14 @@ const lang = 'fa';
     align-content: center;
     max-width: 34rem;
   }
+  .hero__brand {
+    color: var(--green);
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
   .hero__title {
-    font-size: clamp(2.4rem, 1.1rem + 3.6vw, 4.4rem);
-    line-height: 1.5;
+    font-size: clamp(1.95rem, 1.15rem + 2.35vw, 3.25rem);
+    line-height: 1.45;
   }
   .hero__text {
     display: grid;
