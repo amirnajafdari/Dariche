@@ -483,6 +483,41 @@ export const landingPages: LandingPageData[] = [
             path: 'web-design-london',
           },
           {
+            label: 'Website Design in Manchester',
+            description: 'Modern small-business websites, online shops and local SEO across Greater Manchester.',
+            path: 'web-design-manchester',
+          },
+          {
+            label: 'Website Design in Birmingham',
+            description: 'Responsive websites, ecommerce stores and SEO support for independent Birmingham businesses.',
+            path: 'web-design-birmingham',
+          },
+          {
+            label: 'Website Design in Leeds',
+            description: 'Affordable web design, online shops and local SEO tailored for Leeds small businesses.',
+            path: 'web-design-leeds',
+          },
+          {
+            label: 'Website Design in Liverpool',
+            description: 'Clean, mobile-friendly websites and local SEO for independent businesses in Liverpool.',
+            path: 'web-design-liverpool',
+          },
+          {
+            label: 'Website Design in Sheffield',
+            description: 'Modern business websites, ecommerce development and SEO support across Sheffield.',
+            path: 'web-design-sheffield',
+          },
+          {
+            label: 'Website Design in Newcastle',
+            description: 'Professional web design, online shops and local SEO for Newcastle upon Tyne businesses.',
+            path: 'web-design-newcastle',
+          },
+          {
+            label: 'Website Design in Cardiff',
+            description: 'Thoughtful small-business websites, ecommerce stores and SEO solutions across Cardiff.',
+            path: 'web-design-cardiff',
+          },
+          {
             label: 'Instagram vs Website: Does Your Small Business Really Need Both?',
             description: 'Understand when a website adds value alongside an active Instagram profile.',
             path: 'blog/instagram-vs-website-small-business-uk',

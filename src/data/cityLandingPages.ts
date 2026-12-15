@@ -2,6 +2,7 @@ import type { Lang, Localized } from '@/i18n';
 import type { QA } from './services';
 import type { MonthlyPackageId, OneOffServiceId } from './pricing';
 import { ukCityLandingPagesFa } from './cityLandingPagesUk7';
+import { ukCityLandingContentEn } from './cityLandingPagesUk7En';
 
 export interface CityImageAsset {
   src: string;
@@ -935,7 +936,32 @@ const londonLandingPage: CityLandingPageData = {
     },
 };
 
-export const cityLandingPages: CityLandingPageData[] = [londonLandingPage, ...ukCityLandingPagesFa];
+const ukCityLandingPagesBilingual: CityLandingPageData[] = ukCityLandingPagesFa.map((city) => {
+  const enBundle = ukCityLandingContentEn[city.slug];
+  if (!enBundle) return city;
+  return {
+    ...city,
+    availableLangs: ['fa', 'en'],
+    heroImage: {
+      ...city.heroImage,
+      en: enBundle.heroImage,
+    },
+    images: {
+      whyCity: { ...city.images.whyCity, alt: { ...city.images.whyCity.alt, en: enBundle.imagesAltEn.whyCity } },
+      positioning: {
+        ...city.images.positioning,
+        alt: { ...city.images.positioning.alt, en: enBundle.imagesAltEn.positioning },
+      },
+      process: { ...city.images.process, alt: { ...city.images.process.alt, en: enBundle.imagesAltEn.process } },
+    },
+    content: {
+      ...city.content,
+      en: enBundle.content,
+    },
+  };
+});
+
+export const cityLandingPages: CityLandingPageData[] = [londonLandingPage, ...ukCityLandingPagesBilingual];
 
 export const cityLandingPagesFor = (lang: Lang): CityLandingPageData[] =>
   cityLandingPages.filter((c) => c.availableLangs.includes(lang) && Boolean(c.content[lang]));

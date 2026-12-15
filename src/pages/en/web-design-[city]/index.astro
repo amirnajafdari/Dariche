@@ -1,0 +1,24 @@
+---
+import { cityLandingPagesFor, type CityLandingPageData } from '@/data/cityLandingPages';
+import CityLandingPage from '@/components/city/CityLandingPage.astro';
+
+/**
+ * Scalable English city landing-page route (/en/web-design-{city}/).
+ * London stays on its bilingual /[lang]/web-design-london/ route unchanged.
+ */
+export function getStaticPaths() {
+  return cityLandingPagesFor('en')
+    .filter((c) => c.slug !== 'web-design-london' && c.slug.startsWith('web-design-'))
+    .map((city) => ({
+      params: { city: city.slug.replace(/^web-design-/, '') },
+      props: { city },
+    }));
+}
+
+interface Props {
+  city: CityLandingPageData;
+}
+
+const { city } = Astro.props;
+---
+<CityLandingPage lang="en" city={city} />
